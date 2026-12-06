@@ -90,6 +90,7 @@ main{overflow:auto;min-width:0}
 .lang-btn{margin:10px 12px 0;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 10px;font-size:12.5px;width:calc(100% - 24px)}
 .lang-btn:hover{color:var(--text);border-color:var(--accent)}
 .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:16px}
+.tabs2,.only-m,.menu-btn{display:none}
 @media(max-width:1000px){.hero{grid-template-columns:1fr}}
 .featured{background:linear-gradient(135deg,#14303a,#121a23 70%);border:1px solid var(--accent)}
 .featured h2{margin:8px 0 6px;font-size:22px}
@@ -228,12 +229,18 @@ th,td{font-size:15px}.count{font-size:14px}.count.ok{color:var(--ok)}
 .mono{font-family:var(--mono)}
 [dir=rtl] aside{border-right:0;border-left:1px solid var(--line)}[dir=rtl] .case-btn{text-align:right}
 @media(max-width:1000px){.split{grid-template-columns:1fr}.work{position:static}}
-@media(max-width:800px){.app{grid-template-columns:1fr;height:auto}aside{border:0;border-bottom:1px solid var(--line)}.cases{max-height:260px}.foot{display:none}main{overflow:visible}.content{padding:16px 14px 40px;min-height:0}.head{position:static;padding:14px 14px 0}.head h1{font-size:20px}.body{font-size:15.5px}.opt{font-size:15.5px;padding:12px}.mh{flex-wrap:wrap}.pg{min-width:0;width:100%}}
+@media(max-width:800px){.app{grid-template-columns:1fr;height:auto}aside{border:0;border-bottom:1px solid var(--line)}.cases{max-height:260px}.foot{display:none}main{overflow:visible}aside{position:sticky;top:0;z-index:30;background:var(--panel)}.brand{padding:10px 14px}.brand span{display:none}
+.lang-btn,.menu-btn{display:inline-block;width:auto;margin:6px 0 8px 12px;padding:7px 14px}.menu-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;font-weight:600}.home-btn{display:none}
+aside{flex-direction:row;flex-wrap:wrap;align-items:center}.brand{flex:1}
+.cases{display:none;width:100%;max-height:60vh;padding:4px 10px 12px;border-top:1px solid var(--line);flex:none}body.menu-open .cases{display:block}
+.tabs2{display:flex;gap:8px;margin-bottom:14px;position:sticky;top:50px;z-index:15;background:var(--bg);padding:8px 0}.tabs2 button{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px;font-weight:600}.tabs2 button.on{color:var(--text);border-color:var(--accent)}
+.split[data-tab=case] .work{display:none}.split[data-tab=work] .colcase{display:none}.only-m{display:block;width:100%}.content{padding:16px 14px 40px;min-height:0}.head{position:static;padding:14px 14px 0}.head h1{font-size:20px}.body{font-size:15.5px}.opt{font-size:15.5px;padding:12px}.mh{flex-wrap:wrap}.pg{min-width:0;width:100%}}
 </style></head><body>
 <div class="app">
   <aside>
     <div class="brand" id="brand"><b>GRC Workday</b><span>Nimbus Logistics</span></div>
     <button class="lang-btn" id="lang" title="Language / اللغة">EN | عربي</button>
+    <button class="menu-btn" id="menu">☰</button>
     <button class="home-btn" id="home">Day start</button>
     <div class="cases" id="cases"></div>
     <div class="foot">
@@ -264,7 +271,7 @@ const SKILL={t5:B("الحوكمة","Governance"),t1:B("إدارة المخاطر
 const LVN={L:B("منخفض","Low"),M:B("متوسط","Medium"),H:B("عالٍ","High"),C:B("حرج","Critical")};
 const lvl=v=>v>=17?"C":v>=10?"H":v>=5?"M":"L";
 const UI={
- inbox:{ar:"البريد الوارد",en:"Inbox"},submit:{ar:"أرسل قراري",en:"Send my decision"},start:{ar:"ابدأ يومي",en:"Start my day"},pts:{ar:"نقاط",en:"pts"},live:{ar:"النسبة الحالية",en:"Current percentage"},
+ inbox:{ar:"البريد الوارد",en:"Inbox"},tabCase:{ar:"ملف الحالة",en:"Case file"},tabWork:{ar:"إجابتك",en:"Your answer"},startAns:{ar:"ابدأ الإجابة",en:"Start answering"},menu:{ar:"☰ خطة اليوم",en:"☰ Day plan"},cont:{ar:"متابعة من حيث توقفت",en:"Continue where I stopped"},submit:{ar:"أرسل قراري",en:"Send my decision"},start:{ar:"ابدأ يومي",en:"Start my day"},pts:{ar:"نقاط",en:"pts"},live:{ar:"النسبة الحالية",en:"Current percentage"},
  wrap:{ar:"ختام اليوم",en:"Day wrap-up"},sara:{ar:"Sarah Mitchell · مديرة الأمن السيبراني",en:"Sarah Mitchell · CISO"},final:{ar:"النتيجة النهائية",en:"Final score"},
  dl:{ar:"تحميل تقرير اليوم",en:"Download daily report"},again:{ar:"ابدأ يومًا جديدًا",en:"Start a new day"},start0:{ar:"بداية اليوم",en:"Day start"},prog:{ar:"تقدم اليوم",en:"Day progress"},
  step:{ar:"السؤال",en:"Question"},of:{ar:"من",en:"of"},next:{ar:"التالي",en:"Next"},back:{ar:"السابق",en:"Back"},goal:{ar:"المطلوب منك",en:"Your task"},casefile:{ar:"ملف الحالة",en:"Case file"},
@@ -281,11 +288,11 @@ const UI={
  fb:[[0,B("عدنا لبعض الأساسيات، راجع القرارات التي أخطأت فيها وجرّب يومًا جديدًا.","A few basics to revisit. Review the decisions you missed and try a new day.")],[50,B("بداية جيدة. بعض القرارات تحتاج حزمًا أكثر وتوثيقًا أدق.","A good start. Some decisions need firmer conditions and better documentation.")],[70,B("أداء جيد. قراراتك مهنية في أغلب المواقف.","Good work. Your decisions were professional in most situations.")],[85,B("أداء ممتاز. الشركة جاهزة للتدقيق.","Excellent. The company is ready for the audit.")]]
 };
 const t=k=>UI[k][LANG];
-const KEY="wd-state-v3";
+const KEY="wd-state-v4";let TAB="case";
 const fresh=()=>({done:{},ans:{},sel:"t0",step:{}});
 let ST=fresh();
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.done)ST=s}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+try{const s=JSON.parse(sessionStorage.getItem(KEY)||"null");if(s&&s.done){ST=s;ST.sel="t0"}}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};const hasProg=()=>real.some(x=>ST.done[x.id]||(ST.ans[x.id]||[]).length);
 const unlocked=()=>{const i=order.findIndex(id=>!ST.done[id]);return i<0?order.length:i+1};
 const allDone=()=>TASKS.every(x=>ST.done[x.id]);
 const wTotal=x=>x.parts.reduce((a,b)=>a+b.w,0);
@@ -306,8 +313,8 @@ function side(){const n=unlocked();
   return `<button class="case-btn ${ST.sel===x.id?"active":""} ${lk?"locked":""}" data-id="${x.id}" ${lk?"disabled":""}><span class="num">${x.time} ${dn?"✓":(lk?"🔒":"")}</span><span class="t">${i+1}. ${esc(p(TOPIC[x.id]))}</span><span class="meta">${esc(who(x).n)}</span></button>`}).join("")+
   `<button class="case-btn ${ST.sel==="end"?"active":""} ${allDone()?"":"locked"}" data-id="end" ${allDone()?"":"disabled"}><span class="num">17:15 ${allDone()?"":"🔒"}</span><span class="t">${esc(t("wrap"))}</span><span class="meta">${esc(PEOPLE.sara.n)}</span></button>
   <button class="reset-btn" id="reset">${t("reset")}</button>`;
- document.querySelectorAll(".case-btn:not([disabled])").forEach(b=>b.onclick=()=>{ST.sel=b.dataset.id;save();render();window.scrollTo(0,0)});
- let armed=false,tm=null;const r=$("#reset");r.onclick=()=>{if(!armed){armed=true;r.textContent=t("confirm");tm=setTimeout(()=>{armed=false;r.textContent=t("reset")},3000)}else{clearTimeout(tm);ST=fresh();save();render();window.scrollTo(0,0)}};
+ document.querySelectorAll(".case-btn:not([disabled])").forEach(b=>b.onclick=()=>{ST.sel=b.dataset.id;TAB=ST.done[b.dataset.id]?"work":"case";document.body.classList.remove("menu-open");save();render();window.scrollTo(0,0)});
+ let armed=false,tm=null;const r=$("#reset");r.onclick=()=>{if(!armed){armed=true;r.textContent=t("confirm");tm=setTimeout(()=>{armed=false;r.textContent=t("reset")},3000)}else{clearTimeout(tm);ST=fresh();TAB="case";document.body.classList.remove("menu-open");save();render();window.scrollTo(0,0)}};
  const x=TASKS.find(z=>z.id===ST.sel),end=ST.sel==="end",dn=real.filter(z=>ST.done[z.id]).length,idx=x&&x.parts?real.indexOf(x)+1:0;
  $("#head").innerHTML=`<div class="head-row"><div><h1>${esc(end?t("wrap"):(x.intro?p(TOPIC.t0):`${idx}. ${p(TOPIC[x.id])}`))}</h1><div class="sub"><span>🕒 ${end?"17:15":x.time}</span><span>${esc(end?t("sara"):whoLine(x))}</span></div></div><div class="pg"><div class="sub" style="justify-content:space-between"><span>${t("prog")}</span><span>${dn}/${real.length}</span></div><div class="qbar" style="margin-top:6px"><i style="width:${Math.round(dn/real.length*100)}%"></i></div></div></div><div style="height:14px"></div>`}
 function docHtml(d){return `<div class="wrap"><table><thead><tr>${d.h.map(h=>`<th>${esc(p(h))}</th>`).join("")}</tr></thead><tbody>${d.r.map(r=>`<tr>${r.map(c=>`<td>${esc(typeof c==="object"?p(c):c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
@@ -334,8 +341,9 @@ function resultHtml(x){const nx=TASKS[order.indexOf(x.id)+1];
 function renderIntro(x,done){
  const rows=real.map((z,i)=>`<tr><td class="mono">${z.time}</td><td>${i+1}. ${esc(p(TOPIC[z.id]))}</td><td>${esc(p(SKILL[z.id]))}</td></tr>`).join("");
  $("#content").innerHTML=`<div class="split"><div>${mailCard(x)}<div class="card"><h3>${t("howT")}</h3><ol class="route">${[1,2,3,4].map(n=>`<li><span class="n">${n}</span><div><b>${t("how"+n)}</b><span>${t("how"+n+"d")}</span></div></li>`).join("")}</ol></div></div>
- <div><div class="card"><h3>${t("plan")}</h3><div class="wrap"><table><thead><tr><th>${t("cTime")}</th><th>${t("cTask")}</th><th>${t("cSkill")}</th></tr></thead><tbody>${rows}</tbody></table></div></div><button class="btn" id="go1">${done?t("nextTask"):t("start")}</button></div></div>`;
- $("#go1").onclick=()=>{ST.done[x.id]=true;ST.sel=real[0].id;save();render();window.scrollTo(0,0)}}
+ <div><div class="card"><h3>${t("plan")}</h3><div class="wrap"><table><thead><tr><th>${t("cTime")}</th><th>${t("cTask")}</th><th>${t("cSkill")}</th></tr></thead><tbody>${rows}</tbody></table></div></div><div class="nav"><button class="btn" id="go1">${t("start")}</button>${hasProg()?`<button class="btn ghost" id="go2">${t("cont")}</button>`:""}</div></div></div>`;
+ $("#go1").onclick=()=>{ST=fresh();ST.done[x.id]=true;ST.sel=real[0].id;TAB="case";save();render();window.scrollTo(0,0)};
+ const g2=$("#go2");if(g2)g2.onclick=()=>{const nx=TASKS[Math.min(unlocked(),order.length)-1];ST.sel=nx&&ST.done[nx.id]?"end":(nx?nx.id:"end");TAB=(ST.step[ST.sel]||ST.done[ST.sel])?"work":"case";save();render();window.scrollTo(0,0)}}
 function render(){side();
  if(ST.sel==="end"&&allDone())return renderEnd();
  const x=TASKS.find(z=>z.id===ST.sel)||TASKS[0],done=!!ST.done[x.id];
@@ -345,8 +353,11 @@ function render(){side();
   w=`<div class="stepbar"><span class="count">${t("step")} ${i+1} ${t("of")} ${n}</span>${x.parts.map((_,j)=>`<span class="chip ${j<i?"done":(j===i?"cur":"")}">${j+1}</span>`).join("")}</div>`+partHtml(x,pt,i)+
   (x.id==="t1"&&i<=1?`<div id="mxw">${riskMatrix()}</div>`:"")+(x.live?`<div class="live" id="live">${t("live")}: ${liveVal(x)}%</div>`:"")+
   `<div class="nav">${i>0?`<button class="btn ghost" id="bk">${t("back")}</button>`:""}<button class="btn" id="nx" disabled>${i<n-1?t("next"):t("submit")}</button></div>`}
- $("#content").innerHTML=`<div class="split"><div>${caseFile(x)}</div><div class="work">${w}</div></div>`;
- if(done){const nx=TASKS[order.indexOf(x.id)+1];$("#nx").onclick=()=>{ST.sel=nx?nx.id:"end";save();render();window.scrollTo(0,0)};return}
+ if(done)TAB="work";
+ $("#content").innerHTML=`<div class="tabs2"><button data-tab="case">📩 ${t("tabCase")}</button><button data-tab="work">✍️ ${t("tabWork")}</button></div><div class="split" data-tab="${TAB}"><div class="colcase">${caseFile(x)}<button class="btn only-m" id="sa">${t("startAns")}</button></div><div class="work">${w}</div></div>`;
+ const setTab=v=>{TAB=v;$(".split").dataset.tab=v;document.querySelectorAll(".tabs2 button").forEach(b=>b.classList.toggle("on",b.dataset.tab===v));window.scrollTo(0,0)};
+ document.querySelectorAll(".tabs2 button").forEach(b=>{b.classList.toggle("on",b.dataset.tab===TAB);b.onclick=()=>setTab(b.dataset.tab)});$("#sa").onclick=()=>setTab("work");
+ if(done){const nx=TASKS[order.indexOf(x.id)+1];$("#nx").onclick=()=>{ST.sel=nx?nx.id:"end";TAB="case";save();render();window.scrollTo(0,0)};return}
  const has=()=>{const a=ansOf(x,i);return pt.k==="multi"?!!(a&&a.length):a!=null};
  const upd=()=>{$("#nx").disabled=!has();const l=$("#live");if(l)l.textContent=`${t("live")}: ${liveVal(x)}%`;const mw=$("#mxw");if(mw)mw.innerHTML=riskMatrix()};
  const el=document.querySelector(".part");
@@ -361,9 +372,9 @@ function renderEnd(){const s=score();
  <div class="card"><div class="wrap"><table><thead><tr><th>${t("cTime")}</th><th>${t("cTask")}</th><th>${t("cPts")}</th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
  $("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([report()],{type:"text/markdown"}));a.download="daily-report.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
  $("#rs").onclick=()=>{ST=fresh();save();render();window.scrollTo(0,0)}}
-function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr"}
+function applyLang(){$("#menu").textContent=t("menu");document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr"}
 $("#lang").onclick=()=>{LANG=LANG==="ar"?"en":"ar";try{localStorage.setItem("wd-lang",LANG)}catch(e){}applyLang();render()};
-$("#home").onclick=()=>{ST.sel="t0";save();render()};$("#brand").onclick=()=>{ST.sel="t0";save();render()};
+$("#menu").onclick=()=>document.body.classList.toggle("menu-open");$("#home").onclick=()=>{ST.sel="t0";document.body.classList.remove("menu-open");save();render()};$("#brand").onclick=()=>{ST.sel="t0";save();render()};
 applyLang();render();
 
 </script></body></html>
