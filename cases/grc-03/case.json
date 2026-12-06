@@ -1,0 +1,346 @@
+{
+  "title": {
+    "ar": "نسبة الامتثال",
+    "en": "Compliance Score"
+  },
+  "level": {
+    "ar": "مبتدئ",
+    "en": "Beginner"
+  },
+  "minutes": 10,
+  "ticket": {
+    "ar": "طلبت الإدارة نسبة الامتثال الحالية لعشرة ضوابط قبل المراجعة الخارجية. المطلوب حساب النسبة وتحديد الضوابط الأولى بالمعالجة.",
+    "en": "Management asked for the current compliance percentage of ten controls before the external review. Calculate it and pick the controls to fix first."
+  },
+  "intro": {
+    "ar": "طريقة الحساب: مُطبَّق (Implemented) = 1، مُطبَّق جزئيًا (Partially) = 0.5، غير مُطبَّق (Not implemented) = 0. النسبة = المجموع ÷ عدد الضوابط × 100. التقييم: 90% فأكثر ممتثل، من 70% إلى 89% ممتثل إلى حد كبير، من 50% إلى 69% ممتثل جزئيًا، أقل من 50% غير ممتثل.",
+    "en": "Method: Implemented = 1, Partially = 0.5, Not implemented = 0. Percentage = total ÷ number of controls × 100. Rating: 90% or more Compliant, 70% to 89% Largely compliant, 50% to 69% Partially compliant, below 50% Non-compliant."
+  },
+  "tables": [
+    {
+      "title": {
+        "ar": "حالة الضوابط",
+        "en": "Control status"
+      },
+      "cols": {
+        "ar": [
+          "الرقم",
+          "الضابط",
+          "الحالة"
+        ],
+        "en": [
+          "ID",
+          "Control",
+          "Status"
+        ]
+      },
+      "rows": [
+        [
+          "C1",
+          {
+            "ar": "سياسة الأمن السيبراني معتمدة",
+            "en": "Approved cybersecurity policy"
+          },
+          {
+            "ar": "مُطبَّق",
+            "en": "Implemented"
+          }
+        ],
+        [
+          "C2",
+          {
+            "ar": "مراجعة سجل المخاطر سنويًا",
+            "en": "Yearly risk register review"
+          },
+          {
+            "ar": "جزئيًا",
+            "en": "Partially"
+          }
+        ],
+        [
+          "C3",
+          {
+            "ar": "التوعية والتدريب",
+            "en": "Awareness and training"
+          },
+          {
+            "ar": "مُطبَّق",
+            "en": "Implemented"
+          }
+        ],
+        [
+          "C4",
+          {
+            "ar": "المصادقة متعددة العوامل للوصول عن بُعد",
+            "en": "Multi-factor authentication for remote access"
+          },
+          {
+            "ar": "غير مُطبَّق",
+            "en": "Not implemented"
+          }
+        ],
+        [
+          "C5",
+          {
+            "ar": "اختبار النسخ الاحتياطية",
+            "en": "Backup testing"
+          },
+          {
+            "ar": "جزئيًا",
+            "en": "Partially"
+          }
+        ],
+        [
+          "C6",
+          {
+            "ar": "مراقبة السجلات",
+            "en": "Log monitoring"
+          },
+          {
+            "ar": "غير مُطبَّق",
+            "en": "Not implemented"
+          }
+        ],
+        [
+          "C7",
+          {
+            "ar": "فحص الثغرات",
+            "en": "Vulnerability scanning"
+          },
+          {
+            "ar": "مُطبَّق",
+            "en": "Implemented"
+          }
+        ],
+        [
+          "C8",
+          {
+            "ar": "خطة الاستجابة للحوادث",
+            "en": "Incident response plan"
+          },
+          {
+            "ar": "جزئيًا",
+            "en": "Partially"
+          }
+        ],
+        [
+          "C9",
+          {
+            "ar": "مراجعة أمن الموردين",
+            "en": "Vendor security review"
+          },
+          {
+            "ar": "غير مُطبَّق",
+            "en": "Not implemented"
+          }
+        ],
+        [
+          "C10",
+          {
+            "ar": "حصر الأصول",
+            "en": "Asset inventory"
+          },
+          {
+            "ar": "مُطبَّق",
+            "en": "Implemented"
+          }
+        ]
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "ar": "افتح المنصة وجرّب إنشاء تدقيق امتثال على أحد الأطر المحمّلة لترى كيف تُحسب النسبة (اختياري).",
+      "en": "Open the platform and try creating a compliance audit on a loaded framework to see how the percentage is calculated (optional)."
+    }
+  ],
+  "questions": [
+    {
+      "q": {
+        "ar": "كم ضابطًا حالته Implemented؟",
+        "en": "How many controls are Implemented?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "4",
+            "أربعة",
+            "اربعة",
+            "أربع",
+            "اربع"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "عدّ الصفوف بحالة مُطبَّق.",
+          "en": "Count the rows marked Implemented."
+        },
+        {
+          "ar": "C1 وC3 وC7 وC10.",
+          "en": "C1, C3, C7 and C10."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "كم ضابطًا حالته Not implemented؟",
+        "en": "How many controls are Not implemented?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "3",
+            "ثلاثة",
+            "ثلاث"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "عدّ الصفوف بحالة غير مُطبَّق.",
+          "en": "Count the rows marked Not implemented."
+        },
+        {
+          "ar": "C4 وC6 وC9.",
+          "en": "C4, C6 and C9."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "كم المجموع بحسب الأوزان؟ (مثال: 4.5)",
+        "en": "What is the total using the weights? (e.g. 4.5)"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "5.5",
+            "5,5"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "4 مُطبَّق + 3 جزئيًا × 0.5.",
+          "en": "4 implemented + 3 partial × 0.5."
+        },
+        {
+          "ar": "4 + 1.5.",
+          "en": "4 + 1.5."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "كم نسبة الامتثال؟ (بالمئة)",
+        "en": "What is the compliance percentage?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "55"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "قسّم المجموع على 10 واضرب في 100.",
+          "en": "Divide the total by 10 and multiply by 100."
+        },
+        {
+          "ar": "5.5 ÷ 10.",
+          "en": "5.5 ÷ 10."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "ما التقييم العام؟",
+        "en": "What is the overall rating?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "partially",
+            "جزئي",
+            "جزئيا",
+            "جزئيًا"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "انظر جدول التقييم في المقدمة.",
+          "en": "Check the rating table in the introduction."
+        },
+        {
+          "ar": "55% تقع بين 50% و69%.",
+          "en": "55% falls between 50% and 69%."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "اذكر ضابطًا واحدًا غير مُطبَّق يجب معالجته أولًا.",
+        "en": "Name one Not implemented control to fix first."
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "c4",
+            "c6",
+            "c9",
+            "mfa",
+            "log",
+            "logs",
+            "vendor",
+            "سجلات",
+            "المصادقة",
+            "الموردين",
+            "موردين"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "الضوابط غير المُطبَّقة ثلاثة.",
+          "en": "There are three Not implemented controls."
+        },
+        {
+          "ar": "C4 أو C6 أو C9.",
+          "en": "C4, C6 or C9."
+        }
+      ]
+    }
+  ],
+  "report": {
+    "summary": {
+      "ar": "نسبة الامتثال لعشرة ضوابط هي 55% (المجموع 5.5 من 10) والتقييم: ممتثل جزئيًا. أربعة ضوابط مُطبَّقة وثلاثة جزئيًا وثلاثة غير مُطبَّقة.",
+      "en": "Compliance across ten controls is 55% (total 5.5 of 10), rated Partially compliant. Four controls are Implemented, three Partially and three Not implemented."
+    },
+    "scope": {
+      "ar": "عشرة ضوابط: C1 إلى C10.",
+      "en": "Ten controls: C1 to C10."
+    },
+    "findings": {
+      "ar": "مُطبَّق: C1 وC3 وC7 وC10\nجزئيًا: C2 وC5 وC8\nغير مُطبَّق: C4 (المصادقة متعددة العوامل) وC6 (مراقبة السجلات) وC9 (مراجعة أمن الموردين)",
+      "en": "Implemented: C1, C3, C7, C10\nPartially: C2, C5, C8\nNot implemented: C4 (multi-factor authentication), C6 (log monitoring), C9 (vendor security review)"
+    },
+    "references": {
+      "ar": "طريقة الحساب: مُطبَّق 1، جزئيًا 0.5، غير مُطبَّق 0",
+      "en": "Method: Implemented 1, Partially 0.5, Not implemented 0"
+    },
+    "recommendations": {
+      "ar": "1) البدء بـ C4 لحماية الوصول عن بُعد\n2) تفعيل مراقبة السجلات C6\n3) إجراء مراجعة أمن للموردين C9\n4) إكمال الضوابط الجزئية C2 وC5 وC8\n5) إعادة القياس بعد المعالجة",
+      "en": "1) Start with C4 to protect remote access\n2) Enable log monitoring C6\n3) Run a vendor security review C9\n4) Complete the partial controls C2, C5, C8\n5) Re-measure after remediation"
+    }
+  },
+  "id": "grc-03"
+}

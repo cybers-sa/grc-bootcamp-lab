@@ -1,0 +1,360 @@
+{
+  "title": {
+    "ar": "ربط الملاحظات بضوابط ECC",
+    "en": "Mapping Findings to ECC"
+  },
+  "level": {
+    "ar": "مبتدئ",
+    "en": "Beginner"
+  },
+  "minutes": 10,
+  "ticket": {
+    "ar": "أنهى المدقق فحص الفجوات وسلّم ست ملاحظات. المطلوب ربط كل ملاحظة بالمكوّن المناسب في ضوابط الأمن السيبراني الأساسية ECC-2:2024.",
+    "en": "The auditor finished the gap assessment and delivered six findings. Map each finding to the right subdomain of the Essential Cybersecurity Controls ECC-2:2024."
+  },
+  "intro": {
+    "ar": "بنية ECC-2:2024: 4 مجالات رئيسية (Domains) و28 مكوّنًا فرعيًا (Subdomains) و108 ضوابط رئيسية و92 ضابطًا فرعيًا. المرجع: وثيقة الهيئة الوطنية للأمن السيبراني ECC-2:2024.",
+    "en": "ECC-2:2024 structure: 4 main domains, 28 subdomains, 108 main controls and 92 subcontrols. Source: the National Cybersecurity Authority ECC-2:2024 document."
+  },
+  "tables": [
+    {
+      "title": {
+        "ar": "ملاحظات المدقق",
+        "en": "Auditor findings"
+      },
+      "cols": {
+        "ar": [
+          "الرقم",
+          "الملاحظة"
+        ],
+        "en": [
+          "ID",
+          "Finding"
+        ]
+      },
+      "rows": [
+        [
+          "F1",
+          {
+            "ar": "لا يوجد برنامج توعية للموظفين بالأمن السيبراني",
+            "en": "There is no cybersecurity awareness program for staff"
+          }
+        ],
+        [
+          "F2",
+          {
+            "ar": "النسخ الاحتياطية لا تُستعاد ولا تُختبر أبدًا",
+            "en": "Backups are never restored or tested"
+          }
+        ],
+        [
+          "F3",
+          {
+            "ar": "موردون يتعاملون مع بيانات الشركة بلا بنود أمن سيبراني في العقود",
+            "en": "Suppliers handle company data without cybersecurity clauses in their contracts"
+          }
+        ],
+        [
+          "F4",
+          {
+            "ar": "مستخدمون لديهم صلاحيات إدارية لا يحتاجونها",
+            "en": "Users hold administrative rights they do not need"
+          }
+        ],
+        [
+          "F5",
+          {
+            "ar": "لا يُجرى تقييم دوري لمخاطر الأمن السيبراني",
+            "en": "Cybersecurity risks are not assessed periodically"
+          }
+        ],
+        [
+          "F6",
+          {
+            "ar": "سجلات الأمان لا تُجمع ولا تُراقب",
+            "en": "Security logs are not collected or monitored"
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "ar": "مراجع المكوّنات الفرعية",
+        "en": "Subdomain reference"
+      },
+      "cols": {
+        "ar": [
+          "المرجع",
+          "الاسم"
+        ],
+        "en": [
+          "Ref",
+          "Name"
+        ]
+      },
+      "rows": [
+        [
+          "1-5",
+          "Cybersecurity Risk Management"
+        ],
+        [
+          "1-10",
+          "Cybersecurity Awareness and Training Program"
+        ],
+        [
+          "2-2",
+          "Identity and Access Management"
+        ],
+        [
+          "2-9",
+          "Backup and Recovery Management"
+        ],
+        [
+          "2-12",
+          "Cybersecurity Event Logs and Monitoring Management"
+        ],
+        [
+          "2-13",
+          "Cybersecurity Incident and Threat Management"
+        ],
+        [
+          "3-1",
+          "Cybersecurity Resilience Aspects of Business Continuity Management"
+        ],
+        [
+          "4-1",
+          "Third-Party Cybersecurity"
+        ]
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "ar": "افتح المنصة ثم CATALOG ← Frameworks وتأكد أن إطار ECC-2:2024 موجود وراجع مجالاته الرئيسية.",
+      "en": "Open the platform, go to CATALOG then Frameworks, confirm ECC-2:2024 is there and review its main domains."
+    }
+  ],
+  "questions": [
+    {
+      "q": {
+        "ar": "أي مرجع يناسب F1 (برنامج التوعية)؟",
+        "en": "Which reference fits F1 (awareness program)?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "1-10"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "ابحث في جدول المراجع عن Awareness.",
+          "en": "Look for Awareness in the reference table."
+        },
+        {
+          "ar": "المرجع من المجال 1 (الحوكمة).",
+          "en": "The reference is in domain 1 (Governance)."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "أي مرجع يناسب F2 (النسخ الاحتياطية)؟",
+        "en": "Which reference fits F2 (backups)?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "2-9"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "ابحث عن Backup.",
+          "en": "Look for Backup."
+        },
+        {
+          "ar": "المرجع من المجال 2.",
+          "en": "The reference is in domain 2."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "أي مرجع يناسب F3 (الموردون)؟",
+        "en": "Which reference fits F3 (suppliers)?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "4-1"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "ابحث عن Third-Party.",
+          "en": "Look for Third-Party."
+        },
+        {
+          "ar": "المرجع من المجال 4.",
+          "en": "The reference is in domain 4."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "أي مرجع يناسب F4 (الصلاحيات الإدارية)؟",
+        "en": "Which reference fits F4 (administrative rights)?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "2-2"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "ابحث عن Identity and Access.",
+          "en": "Look for Identity and Access."
+        },
+        {
+          "ar": "الصلاحيات جزء من إدارة الهويات.",
+          "en": "Permissions belong to identity management."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "أي مرجع يناسب F5 (تقييم المخاطر الدوري)؟",
+        "en": "Which reference fits F5 (periodic risk assessment)?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "1-5"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "ابحث عن Risk Management.",
+          "en": "Look for Risk Management."
+        },
+        {
+          "ar": "المرجع من المجال 1.",
+          "en": "The reference is in domain 1."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "أي مرجع يناسب F6 (السجلات والمراقبة)؟",
+        "en": "Which reference fits F6 (logs and monitoring)?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "2-12"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "ابحث عن Event Logs.",
+          "en": "Look for Event Logs."
+        },
+        {
+          "ar": "المرجع يبدأ بـ 2-1.",
+          "en": "The reference starts with 2-1."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "كم مجالًا رئيسيًا في ECC-2:2024؟",
+        "en": "How many main domains does ECC-2:2024 have?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "4",
+            "أربعة",
+            "اربعة",
+            "أربع",
+            "اربع"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "راجع المقدمة أعلى القضية.",
+          "en": "Read the introduction at the top of the case."
+        },
+        {
+          "ar": "العدد أقل من 5.",
+          "en": "The count is below 5."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "المرجع 2-9 يتبع أي مجال رئيسي؟",
+        "en": "Which main domain does reference 2-9 belong to?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "defense",
+            "defence",
+            "الدفاع"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "الرقم الأول 2 هو رقم المجال.",
+          "en": "The first number, 2, is the domain number."
+        },
+        {
+          "ar": "المجال 2 هو Cybersecurity ...",
+          "en": "Domain 2 is Cybersecurity ..."
+        }
+      ]
+    }
+  ],
+  "report": {
+    "summary": {
+      "ar": "ربطت ست ملاحظات من فحص الفجوات بمكوّنات ECC-2:2024: 1-10 و2-9 و4-1 و2-2 و1-5 و2-12. ثلاث منها في مجال الدفاع، وملاحظتان في الحوكمة، وواحدة في الأطراف الخارجية.",
+      "en": "Six gap-assessment findings were mapped to ECC-2:2024 subdomains: 1-10, 2-9, 4-1, 2-2, 1-5 and 2-12. Three fall in Defense, two in Governance and one in Third-Party."
+    },
+    "scope": {
+      "ar": "ضوابط ECC-2:2024: 4 مجالات، 28 مكوّنًا فرعيًا، 108 ضوابط رئيسية، 92 ضابطًا فرعيًا.",
+      "en": "ECC-2:2024 controls: 4 domains, 28 subdomains, 108 main controls, 92 subcontrols."
+    },
+    "findings": {
+      "ar": "F1 ← 1-10 التوعية والتدريب\nF2 ← 2-9 النسخ الاحتياطي والاستعادة\nF3 ← 4-1 الأطراف الخارجية\nF4 ← 2-2 إدارة الهويات والصلاحيات\nF5 ← 1-5 إدارة المخاطر\nF6 ← 2-12 السجلات والمراقبة",
+      "en": "F1 → 1-10 Awareness and Training\nF2 → 2-9 Backup and Recovery\nF3 → 4-1 Third-Party\nF4 → 2-2 Identity and Access\nF5 → 1-5 Risk Management\nF6 → 2-12 Event Logs and Monitoring"
+    },
+    "references": {
+      "ar": "ECC-2:2024: 1-5 و1-10 و2-2 و2-9 و2-12 و4-1",
+      "en": "ECC-2:2024: 1-5, 1-10, 2-2, 2-9, 2-12, 4-1"
+    },
+    "recommendations": {
+      "ar": "1) إطلاق برنامج توعية سنوي\n2) اختبار استعادة النسخ الاحتياطية دوريًا\n3) إضافة بنود الأمن السيبراني لعقود الموردين\n4) مراجعة الصلاحيات الإدارية وتطبيق أقل صلاحية\n5) جدولة تقييم المخاطر\n6) جمع السجلات ومراقبتها مركزيًا",
+      "en": "1) Launch an annual awareness program\n2) Test backup restores periodically\n3) Add cybersecurity clauses to supplier contracts\n4) Review administrative rights and apply least privilege\n5) Schedule the risk assessment\n6) Collect and monitor logs centrally"
+    }
+  },
+  "id": "grc-02"
+}

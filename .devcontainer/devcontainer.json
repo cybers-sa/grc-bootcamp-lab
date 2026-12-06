@@ -9,13 +9,17 @@
     "memory": "8gb",
     "storage": "32gb"
   },
-  "forwardPorts": [8080],
+  "forwardPorts": [8000, 8080],
   "portsAttributes": {
+    "8000": {
+      "label": "GRC Dashboard",
+      "onAutoForward": "openBrowser"
+    },
     "8080": {
       "label": "CISO Assistant",
-      "onAutoForward": "notify"
+      "onAutoForward": "silent"
     }
   },
   "postCreateCommand": "docker compose pull -q",
-  "postAttachCommand": "bash start.sh"
+  "postAttachCommand": "bash bin/dashboard"
 }

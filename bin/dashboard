@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")/.." || exit 1
+pkill -f "dashboard/server.py" 2>/dev/null
+sleep 1
+nohup python3 dashboard/server.py >/tmp/grc-dashboard.log 2>&1 &
+sleep 1
+if [ -n "$CODESPACE_NAME" ]; then
+  echo "Dashboard: https://${CODESPACE_NAME}-8000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
+else
+  echo "Dashboard: http://localhost:8000"
+fi

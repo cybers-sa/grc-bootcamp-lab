@@ -1,3 +1,5 @@
 db/
 .env
 admin-credentials.txt
+cases/*/notes.json
+__pycache__/

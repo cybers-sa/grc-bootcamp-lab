@@ -1,0 +1,301 @@
+{
+  "title": {
+    "ar": "تقييم المخاطر",
+    "en": "Risk Scoring"
+  },
+  "level": {
+    "ar": "مبتدئ",
+    "en": "Beginner"
+  },
+  "minutes": 10,
+  "ticket": {
+    "ar": "طلب مدير الأمن السيبراني من محلل GRC تقييم خمس مخاطر من سجل المخاطر وتحديد المعالجة المناسبة قبل اجتماع الشهر.",
+    "en": "The CISO asked the GRC analyst to rate five risks from the risk register and choose the treatment before the monthly meeting."
+  },
+  "intro": {
+    "ar": "درجة الخطر = الاحتمالية × الأثر، وكلاهما من 1 إلى 5. المستويات: من 1 إلى 4 منخفض (Low)، من 5 إلى 9 متوسط (Medium)، من 10 إلى 16 عالٍ (High)، من 17 إلى 25 حرج (Critical).",
+    "en": "Risk score = likelihood × impact, each from 1 to 5. Levels: 1 to 4 Low, 5 to 9 Medium, 10 to 16 High, 17 to 25 Critical."
+  },
+  "tables": [
+    {
+      "title": {
+        "ar": "سجل المخاطر",
+        "en": "Risk register"
+      },
+      "cols": {
+        "ar": [
+          "الرقم",
+          "الخطر",
+          "الاحتمالية",
+          "الأثر"
+        ],
+        "en": [
+          "ID",
+          "Risk",
+          "Likelihood",
+          "Impact"
+        ]
+      },
+      "rows": [
+        [
+          "R1",
+          {
+            "ar": "برنامج فدية على خادم الملفات",
+            "en": "Ransomware on the file server"
+          },
+          "4",
+          "5"
+        ],
+        [
+          "R2",
+          {
+            "ar": "فقدان حاسب محمول بقرص غير مشفّر",
+            "en": "Lost laptop with an unencrypted disk"
+          },
+          "3",
+          "4"
+        ],
+        [
+          "R3",
+          {
+            "ar": "انتهاء شهادة SSL للموقع العام",
+            "en": "Expired SSL certificate on the public website"
+          },
+          "4",
+          "2"
+        ],
+        [
+          "R4",
+          {
+            "ar": "انقطاع خدمة مورّد لأداة غير حرجة",
+            "en": "Vendor outage of a non-critical tool"
+          },
+          "2",
+          "2"
+        ],
+        [
+          "R5",
+          {
+            "ar": "تصيد ينتج عنه سرقة بيانات دخول",
+            "en": "Phishing leading to credential theft"
+          },
+          "5",
+          "3"
+        ]
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "ar": "افتح منصة CISO Assistant وسجّل الخطر R1 في تقييم مخاطر خاص بك (اختياري).",
+      "en": "Open CISO Assistant and record risk R1 in a risk assessment of your own (optional)."
+    }
+  ],
+  "questions": [
+    {
+      "q": {
+        "ar": "كم درجة الخطر R1؟",
+        "en": "What is the score of risk R1?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "20"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "اضرب الاحتمالية في الأثر.",
+          "en": "Multiply likelihood by impact."
+        },
+        {
+          "ar": "4 × 5.",
+          "en": "4 × 5."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "ما مستوى الخطر R2؟ (Low أو Medium أو High أو Critical)",
+        "en": "What is the level of risk R2? (Low, Medium, High or Critical)"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "high",
+            "عالي",
+            "عالٍ",
+            "مرتفع"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "احسب الدرجة أولًا: 3 × 4.",
+          "en": "Calculate the score first: 3 × 4."
+        },
+        {
+          "ar": "الدرجة 12 تقع بين 10 و16.",
+          "en": "The score 12 falls between 10 and 16."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "أي خطر له أعلى درجة؟ (اكتب رقمه)",
+        "en": "Which risk has the highest score? (write its ID)"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "r1"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "احسب درجة كل خطر وقارن.",
+          "en": "Score every risk and compare."
+        },
+        {
+          "ar": "الدرجة 20.",
+          "en": "The score is 20."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "كم خطرًا مستواه High أو Critical؟",
+        "en": "How many risks are High or Critical?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "3",
+            "ثلاثة",
+            "ثلاث"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "درجات: R1=20، R2=12، R3=8، R4=4، R5=15.",
+          "en": "Scores: R1=20, R2=12, R3=8, R4=4, R5=15."
+        },
+        {
+          "ar": "العدد أكبر من 2 وأقل من 4.",
+          "en": "The count is more than 2 and less than 4."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "ما مستوى الخطر R4؟",
+        "en": "What is the level of risk R4?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "low",
+            "منخفض"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "درجته 2 × 2.",
+          "en": "Its score is 2 × 2."
+        },
+        {
+          "ar": "الدرجة 4.",
+          "en": "The score is 4."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "تفعيل تشفير القرص على الحواسب المحمولة أي خيار معالجة هو؟ (تخفيف أو قبول أو نقل أو تجنب)",
+        "en": "Enabling disk encryption on laptops is which treatment option? (Mitigate, Accept, Transfer or Avoid)"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "mitigate",
+            "reduce",
+            "تخفيف",
+            "تقليل",
+            "خفض"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "هو يقلل الاحتمالية أو الأثر.",
+          "en": "It reduces likelihood or impact."
+        },
+        {
+          "ar": "الخيار يبدأ بحرف M بالإنجليزي: Mitigate.",
+          "en": "The option is Mitigate (also called Reduce)."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "شراء تأمين سيبراني يغطي خسائر الفدية أي خيار معالجة هو؟",
+        "en": "Buying cyber insurance to cover ransomware losses is which treatment option?"
+      },
+      "groups": [
+        {
+          "label": "a",
+          "any": [
+            "transfer",
+            "share",
+            "نقل",
+            "مشاركة",
+            "تحويل"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "الخسارة المالية تُحمَّل لطرف آخر.",
+          "en": "The financial loss is carried by another party."
+        },
+        {
+          "ar": "Transfer.",
+          "en": "Transfer."
+        }
+      ]
+    }
+  ],
+  "report": {
+    "summary": {
+      "ar": "قُيّمت خمس مخاطر من سجل المخاطر بحسب الاحتمالية × الأثر. أعلى خطر R1 (برنامج فدية) بدرجة 20 (Critical). ثلاثة مخاطر في مستوى High أو Critical: R1 وR5 وR2.",
+      "en": "Five risks from the register were scored by likelihood × impact. The highest is R1 (ransomware) at 20 (Critical). Three risks are High or Critical: R1, R5 and R2."
+    },
+    "scope": {
+      "ar": "سجل المخاطر: R1 وR2 وR3 وR4 وR5. المقياس: 5×5.",
+      "en": "Risk register: R1, R2, R3, R4 and R5. Scale: 5×5."
+    },
+    "findings": {
+      "ar": "R1: 20 (Critical)\nR5: 15 (High)\nR2: 12 (High)\nR3: 8 (Medium)\nR4: 4 (Low)",
+      "en": "R1: 20 (Critical)\nR5: 15 (High)\nR2: 12 (High)\nR3: 8 (Medium)\nR4: 4 (Low)"
+    },
+    "references": {
+      "ar": "درجة الخطر = الاحتمالية × الأثر (مقياس 5×5)",
+      "en": "Risk score = likelihood × impact (5×5 scale)"
+    },
+    "recommendations": {
+      "ar": "1) R1: تخفيف (نسخ احتياطي معزول وحماية نقاط النهاية) مع نقل جزء من الأثر بتأمين سيبراني\n2) R2: تخفيف بتفعيل تشفير القرص\n3) R5: تخفيف بالتوعية والمصادقة متعددة العوامل\n4) R3 وR4: متابعة دورية وقبول مؤقت",
+      "en": "1) R1: mitigate (isolated backups, endpoint protection) and transfer part of the impact through cyber insurance\n2) R2: mitigate by enabling disk encryption\n3) R5: mitigate with awareness and multi-factor authentication\n4) R3 and R4: periodic follow-up and temporary acceptance"
+    }
+  },
+  "id": "grc-01"
+}
