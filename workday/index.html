@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRC Workday</title><link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1016;--panel:#121a23;--panel2:#17212c;--line:#223040;--text:#dbe4ee;--muted:#8597aa;--accent:#3fb6c9;--ok:#3fbf7f;--bad:#e5484d;--warn:#e5c23d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar b{font-size:16px}.bar b span{color:var(--accent)}
+.clock{font-family:"JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--accent)}
+.lang{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 10px}
+.main{flex:1;display:grid;grid-template-columns:290px 1fr;max-width:1100px;width:100%;margin:0 auto}
+.inbox{border-inline-end:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px}
+.inbox h3{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:600}
+.mail{text-align:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}
+.mail.act{border-color:var(--accent)}.mail small{color:var(--muted);display:flex;justify-content:space-between}
+.mail b{display:block;font-size:13.5px;margin-top:3px}
+.mail .tk{color:var(--ok)}.mail.new b::before{content:"● ";color:var(--accent)}
+.pane{padding:18px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.hd{color:var(--muted);font-size:13px;margin-bottom:6px}.sbj{font-size:19px;font-weight:700;margin:0 0 10px}
+.body{line-height:1.8;white-space:pre-line}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}th{color:var(--muted);font-weight:600}
+.part h4{margin:0 0 10px;font-size:15px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel2);cursor:pointer}
+.opt input{margin-top:4px}.opt.ok{border-color:var(--ok);background:#0f2a1d}.opt.bad{border-color:var(--bad);background:#2d1316}.opt.miss{border-color:var(--ok);border-style:dashed}
+.why{margin-top:8px;font-size:13.5px;color:var(--muted)}.pts{float:inline-end;font-size:12px;color:var(--accent)}
+.go{background:var(--accent);color:#04161a;border:0;border-radius:10px;padding:11px 22px;font-weight:700}.go:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.live{color:var(--warn);margin:8px 0;font-weight:600}
+.big{font-size:56px;font-weight:800;color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;inset-inline-end:16px;bottom:70px;background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:10px 14px;display:none}
+.foot{border-top:1px solid var(--line);padding:14px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
+.who{display:flex;gap:10px;align-items:center;color:var(--text);text-decoration:none}.who img{width:34px;height:34px;border-radius:50%}
+.who b{display:block;font-size:13px}.who span{font-size:12px;color:var(--muted)}
+.social{display:flex;gap:10px}.social a{color:var(--muted);display:inline-flex}.social a:hover{color:var(--accent)}.social svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:760px){.main{grid-template-columns:1fr}.inbox{border-inline-end:0;border-bottom:1px solid var(--line);flex-direction:row;overflow-x:auto}.mail{min-width:200px}.inbox h3{display:none}}
+</style></head><body>
+<div class="bar"><b>GRC <span>Workday</span> · Nimbus Logistics</b><div style="display:flex;gap:8px;align-items:center"><span class="clock" id="clock">09:00</span><button class="lang" id="lang">EN | عربي</button></div></div>
+<div class="main"><div class="inbox" id="inbox"></div><div class="pane" id="pane"></div></div>
+<div class="toast" id="toast"></div>
+<div class="foot"><a class="who" href="https://cybers-sa.com" target="_blank" rel="noopener"><img src="logo.jpg" alt="Cybers_SA"><div><b>Cybers_SA</b><span>@Cybers_SA</span></div></a><div class="social"><a href="https://x.com/Cybers_SA" target="_blank" rel="noopener" title="X" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L.1 1.2h7.6l5.2 6.9 6-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg></a><a href="https://www.linkedin.com/company/cybers-sa" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a><a href="https://whatsapp.com/channel/0029VbE3hTSGufIprSJ8ml3i" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3z"/></svg></a><a href="https://t.me/Cybers_SA" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M23.9 3.5 20.3 20.6c-.3 1.2-1 1.5-2 .9l-5.5-4-2.6 2.5c-.3.3-.5.5-1.1.5l.4-5.6L19.7 5.6c.4-.4-.1-.6-.7-.2L6.4 13.3.9 11.6c-1.2-.4-1.2-1.2.3-1.7L22.4 1.7c1-.4 1.9.2 1.5 1.8z"/></svg></a><a href="https://github.com/cybers-sa" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a><a href="https://cybers-sa.com" target="_blank" rel="noopener" title="Website" aria-label="Website"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm7.9 7.2h-3.4a18 18 0 0 0-1.4-4.6 9.7 9.7 0 0 1 4.8 4.6zM12 2.3c.9 1.3 1.7 3 2.2 4.9H9.8c.5-1.9 1.3-3.6 2.2-4.9zM2.6 14.4a9.6 9.6 0 0 1 0-4.8h3.8a20 20 0 0 0 0 4.8H2.6zm1.5 2.4h3.4c.3 1.7.8 3.3 1.4 4.6a9.7 9.7 0 0 1-4.8-4.6zm3.4-9.6H4.1a9.7 9.7 0 0 1 4.8-4.6c-.6 1.3-1.1 2.9-1.4 4.6zM12 21.7c-.9-1.3-1.7-3-2.2-4.9h4.4c-.5 1.9-1.3 3.6-2.2 4.9zm2.6-7.3H9.4a17.6 17.6 0 0 1 0-4.8h5.2a17.6 17.6 0 0 1 0 4.8zm.5 7a18 18 0 0 0 1.4-4.6h3.4a9.7 9.7 0 0 1-4.8 4.6zm2.5-7a20 20 0 0 0 0-4.8h3.8a9.6 9.6 0 0 1 0 4.8h-3.8z"/></svg></a></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let LANG="ar";try{LANG=localStorage.getItem("wd-lang")||"ar"}catch(e){}
+const B=(ar,en)=>({ar,en}), p=o=>o[LANG];
+const O=(ar,en,ok,v)=>({t:B(ar,en),ok:!!ok,v});
+const S=(q,o,w,why)=>({k:"single",q,o,w,why}), M=(q,o,w,why)=>({k:"multi",q,o,w,why});
+const TASKS=[
+{id:"t0",intro:true,time:"09:00",from:B("سارة · مديرة الأمن السيبراني","Sara · CISO"),subj:B("أهلًا بك في أول يوم","Welcome to your first day"),
+ body:B("أهلًا بك محلل GRC في شركة نيمبس للخدمات اللوجستية.\n\nاليوم ستصلك طلبات من الفرق المختلفة عبر البريد: تقنية المعلومات والمشتريات والمطورين والمدقق الخارجي. كل طلب يحتاج قرارًا منك كما لو كنت على رأس عملك. لا توجد أسئلة اختيار عشوائية، بل مواقف حقيقية.\n\nفي آخر اليوم أريد منك تقرير اليوم.\n\nبالتوفيق.","Welcome to Nimbus Logistics, GRC Analyst.\n\nToday requests will reach you by email from IT, Procurement, Developers and the external auditor. Each one needs a decision from you as if you were on the job. These are real situations, not random quiz questions.\n\nAt the end of the day I want your daily report.\n\nGood luck.")},
+{id:"t1",time:"09:30",from:B("عمر · الدعم التقني","Omar · IT Support"),subj:B("فقدان حاسب محمول في المطار","Laptop lost at the airport"),
+ body:B("فقد موظف مبيعات حاسبه المحمول في المطار صباح اليوم. القرص غير مشفّر. أضفه إلى سجل المخاطر وحدد المعالجة.","A sales employee lost a laptop at the airport this morning. The disk is not encrypted. Please add it to the risk register and decide the treatment."),
+ doc:{h:[B("البند","Item"),B("التفصيل","Detail")],r:[[B("الأصل","Asset"),B("حاسب محمول لموظف مبيعات","Sales employee laptop")],[B("التشفير","Encryption"),B("لا يوجد","None")],[B("البيانات","Data"),B("قوائم اتصال لنحو 2000 عميل","Contact lists of about 2,000 customers")],[B("مقياس الاحتمالية","Likelihood scale"),B("1 نادر · 3 ممكن · 5 شبه مؤكد","1 rare · 3 possible · 5 almost certain")],[B("مقياس الأثر","Impact scale"),B("1 طفيف · 3 متوسط · 4 كبير · 5 كارثي","1 minor · 3 moderate · 4 major · 5 severe")]]},
+ parts:[S(B("ما الاحتمالية؟","What is the likelihood?"),[1,2,3,4,5].map(n=>O(String(n),String(n),n==3||n==4)),3,B("الجهاز مفقود وغير مشفّر، فاحتمال الوصول للبيانات ممكن إلى مرجّح.","The device is lost and unencrypted, so access to the data is possible to likely.")),
+  S(B("ما الأثر؟","What is the impact?"),[1,2,3,4,5].map(n=>O(String(n),String(n),n==4)),3,B("بيانات عملاء مكشوفة، لذلك الأثر كبير.","Exposed customer data makes the impact major.")),
+  S(B("ما المعالجة الأنسب؟","Which treatment fits best?"),[O("تخفيف: تفعيل التشفير على كل الحواسب وتفعيل المسح عن بُعد","Mitigate: enforce disk encryption and remote wipe on all laptops",1),O("قبول الخطر","Accept the risk"),O("تجنب: منع الحواسب المحمولة","Avoid: ban laptops"),O("نقل: تجاهل الحادثة","Transfer: ignore it")],4,B("التشفير والمسح عن بُعد يخفضان الاحتمالية والأثر معًا.","Encryption and remote wipe reduce both likelihood and impact.")),
+  S(B("هل تُصعَّد الحادثة؟","Do you escalate the incident?"),[O("نعم، أبلغ مديرة الأمن الآن لتقييم أثر تسرب البيانات","Yes, tell the CISO now to assess the data exposure",1),O("لا، تُسجَّل في الخطر فقط","No, only record it in the register"),O("أنتظر نهاية الأسبوع","Wait until the end of the week")],3,B("فقدان جهاز ببيانات عملاء حادثة تحتاج تقييمًا فوريًا.","A device with customer data is an incident needing immediate assessment."))]},
+{id:"t2",time:"10:15",from:B("لينا · المشتريات","Lina · Procurement"),subj:B("مورد جديد: CloudLedger لاستضافة الفواتير","New vendor: CloudLedger to host invoices"),
+ body:B("نريد التعاقد مع CloudLedger لاستضافة فواتير العملاء. أرفقت إجاباتهم على استبيان الأمن. هل نوافق؟","We want to contract CloudLedger to host customer invoices. Their security questionnaire answers are below. Do we approve?"),
+ doc:{h:[B("السؤال","Question"),B("إجابة المورد","Vendor answer")],r:[[B("تشفير البيانات المخزنة","Encryption at rest"),B("لا","No")],[B("مصادقة متعددة العوامل للمسؤولين","MFA for administrators"),B("نعم","Yes")],[B("تقرير تدقيق مستقل","Independent audit report"),B("لا يوجد","None")],[B("إبلاغنا بالحوادث","Incident notification to us"),B("خلال 30 يومًا","Within 30 days")],[B("المتعاقدون من الباطن","Subcontractors"),B("غير معلن","Not disclosed")],[B("مكان تخزين البيانات","Data location"),B("غير محدد","Not stated")]]},
+ parts:[M(B("أي هذه الإجابات تمثل ملاحظة تحتاج معالجة؟","Which answers are concerns to resolve?"),[O("لا تشفير للبيانات المخزنة","No encryption at rest",1),O("مصادقة متعددة العوامل للمسؤولين: نعم","MFA for administrators: Yes"),O("لا يوجد تقرير تدقيق مستقل","No independent audit report",1),O("الإبلاغ عن الحوادث خلال 30 يومًا","Incident notification within 30 days",1),O("المتعاقدون من الباطن غير معلنين","Subcontractors not disclosed",1),O("مكان التخزين غير محدد","Data location not stated",1)],5,B("المصادقة المتعددة نقطة إيجابية، والبقية فجوات.","MFA is a positive point; the rest are gaps.")),
+  S(B("ما قرارك؟","What is your decision?"),[O("أوافق كما هو","Approve as is"),O("أرفض نهائيًا ولا أتحدث معهم","Reject outright and stop talking to them"),O("موافقة مشروطة: يُغلق المورد الفجوات ويوقّع بنود أمن في العقد قبل أي بيانات","Conditional approval: vendor closes the gaps and signs security clauses before any data is shared",1),O("أترك القرار لقسم المشتريات","Leave it to Procurement")],4,B("القرار المهني مشروط بإغلاق الفجوات وبنود تعاقدية.","The professional decision is conditional on closing gaps and contract clauses."))]},
+{id:"t3",time:"11:00",from:B("كريم · قائد المطورين","Karim · Dev Lead"),subj:B("استثناء من المصادقة المتعددة لمدة 30 يومًا","MFA exception for 30 days"),
+ body:B("حساب المسؤول المشترك deploy-admin يتعطل معه خط النشر عند تفعيل المصادقة المتعددة. أطلب استثناءً 30 يومًا حتى نعدّل الخط.","The shared admin account deploy-admin breaks our pipeline when MFA is enabled. I request a 30 day exception until we fix the pipeline."),
+ parts:[S(B("ما قرارك؟","What is your decision?"),[O("أوافق دون شروط","Approve with no conditions"),O("أرفض دون نقاش","Reject without discussion"),O("استثناء مؤقت بتاريخ انتهاء ومالك وضوابط تعويضية","Temporary exception with an expiry, an owner and compensating controls",1),O("أتجاهل الطلب","Ignore the request")],3,B("الاستثناء الجيد محدد بزمن ومالك وضوابط بديلة.","A good exception has a time limit, an owner and compensating controls.")),
+  M(B("أي ضوابط تعويضية تطلبها؟","Which compensating controls do you require?"),[O("حصر الدخول بعناوين IP محددة","Restrict access to allowlisted IP addresses",1),O("تسجيل الجلسات وتنبيه عند الاستخدام","Session logging with alerts on use",1),O("تغيير كلمة المرور عند انتهاء الاستثناء","Rotate the password when the exception ends",1),O("مشاركة كلمة المرور في قناة الفريق","Share the password in the team chat"),O("إيقاف مراقبة الحساب","Turn off monitoring of the account")],4,B("المطلوب تقليل الخطر لا رفعه.","The goal is to lower the risk, not raise it.")),
+  S(B("من يعتمد الاستثناء رسميًا؟","Who formally approves the exception?"),[O("مالك النظام مع مديرة الأمن","The system owner together with the CISO",1),O("محلل GRC وحده","The GRC analyst alone"),O("طالب الاستثناء نفسه","The requester himself")],3,B("قبول الخطر قرار يملكه مالك النظام وتعتمده الإدارة.","Accepting risk is owned by the system owner and approved by management."))]},
+{id:"t4",time:"11:45",from:B("منى · المدققة الخارجية","Mona · External Auditor"),subj:B("طلب دليل: اختبار استعادة النسخ الاحتياطية","Evidence request: backup restore testing"),
+ body:B("نحتاج دليلًا على أن النسخ الاحتياطية تُختبر استعادتها. أرسلوا المستندات المناسبة فقط. ملاحظة من الفريق: اختبار الاستعادة الأخير نجح على 4 خوادم من 5 وفشل على خادم واحد.","We need evidence that backups are restore-tested. Send only the relevant documents. Note from the team: the latest restore test passed on 4 of 5 servers and failed on one."),
+ parts:[M(B("أي ملفات ترسل؟","Which files do you send?"),[O("تقرير اختبار الاستعادة للربع الثالث","Q3 restore test report",1),O("سجلات نجاح مهام النسخ لشهر سبتمبر","September backup job success logs",1),O("سياسة النسخ الاحتياطي","Backup policy",1),O("جدول كلمات مرور المسؤولين","Admin passwords spreadsheet"),O("تصدير قاعدة بيانات العملاء","Customer database export"),O("تقويم إجازات الشركة","Company holiday calendar")],5,B("أرسل الدليل ذا الصلة فقط، ولا تُرسل بيانات حساسة.","Send relevant evidence only, never sensitive data.")),
+  S(B("كيف تتعامل مع الخادم الذي فشلت استعادته؟","How do you handle the server that failed?"),[O("أخفيه من التقرير","Leave it out of the report"),O("أرسل الدليل كاملًا وأوثّق الفشل وخطة المعالجة وتاريخها","Send the full evidence and document the failure with a corrective action and date",1),O("أؤخر الرد حتى يُصلح","Delay the reply until it is fixed")],5,B("النزاهة مع المدقق أساس الثقة، والفجوة الموثقة أفضل من المخفية.","Honesty with the auditor builds trust; a documented gap beats a hidden one."))]},
+{id:"t5",time:"13:00",from:B("سارة · مديرة الأمن السيبراني","Sara · CISO"),subj:B("راجع سياسة التحكم في الوصول","Review the Access Control Policy"),
+ body:B("راجع مقتطفات السياسة التالية. حدد الجمل التي فيها مشكلة.","Review these policy excerpts. Select the statements that have a problem."),
+ parts:[M(B("أي الجمل فيها مشكلة؟","Which statements have a problem?"),[O("يجب ألا تقل كلمة المرور عن 6 أحرف","Passwords must be at least 6 characters long",1),O("يُمنح الوصول بحسب الدور الوظيفي بموافقة المدير المباشر","Access is granted by job role with line manager approval"),O("يجوز مشاركة حسابات المسؤولين داخل الفريق","Admin accounts may be shared within the team",1),O("يُلغى وصول المغادرين خلال 90 يومًا","Leavers' access is removed within 90 days",1),O("تُراجع الصلاحيات سنويًا","Access rights are reviewed yearly"),O("المصادقة متعددة العوامل مطلوبة للوصول عن بُعد","MFA is required for remote access")],6,B("كلمة مرور قصيرة وحسابات مشتركة وتأخير إلغاء المغادرين ثغرات واضحة.","Short passwords, shared accounts and slow leaver removal are clear gaps.")),
+  S(B("ما الخطوة التالية؟","What is the next step?"),[O("أرسل الملاحظات لمالك السياسة وأتابع التعديل حتى الإغلاق","Send comments to the policy owner and track the revision to closure",1),O("أعيد كتابة السياسة وأنشرها بنفسي","Rewrite and publish the policy myself"),O("أتركها كما هي","Leave it as it is")],3,B("المحلل يراجع ويتابع، والمالك هو من يعدّل ويعتمد.","The analyst reviews and follows up; the owner edits and approves."))]},
+{id:"t6",time:"14:00",from:B("ريم · الموارد البشرية","Reem · HR"),subj:B("رسالة مشبوهة عن تعديل الراتب","Suspicious message about salary change"),
+ body:B("وصلتني رسالة من payroll-update@company-hr.example بعنوان: تعديل راتبك، سجّل الدخول الآن. ضغطت الرابط وأدخلت كلمة المرور قبل أن أنتبه. ماذا أفعل؟","I got a message from payroll-update@company-hr.example titled: Your salary changed, log in now. I clicked the link and entered my password before noticing. What should I do?"),
+ parts:[S(B("كيف تصنّف الحالة؟","How do you classify this?"),[O("حادثة أمنية: اختراق محتمل لبيانات الدخول","Security incident: possible credential compromise",1),O("إنذار كاذب","False alarm"),O("بريد مزعج عادي","Ordinary spam")],3,B("أُدخلت كلمة مرور في موقع مزيّف، فهي حادثة.","A password was entered on a fake site, so it is an incident.")),
+  M(B("ما الإجراءات الفورية؟","What are the immediate actions?"),[O("إعادة تعيين كلمة المرور وإنهاء الجلسات","Reset the password and revoke sessions",1),O("التحقق من تفعيل المصادقة متعددة العوامل","Verify MFA is enabled",1),O("البحث عن الرسالة نفسها في بريد بقية الموظفين","Search other mailboxes for the same message",1),O("الانتظار حتى بداية الأسبوع","Wait until next week"),O("حذف الرسالة دون إبلاغ أحد","Delete the message and tell nobody")],5,B("المطلوب احتواء الحادثة ثم البحث عن انتشارها.","Contain the incident, then look for spread.")),
+  S(B("ما ردك على ريم؟","How do you reply to Reem?"),[O("شكرًا على الإبلاغ السريع. أعدنا تعيين كلمة المرور ولا تستخدميها مجددًا","Thanks for reporting quickly. We reset your password; please do not reuse it",1),O("هذا خطؤك وسيُسجَّل عليك","This is your fault and will be recorded against you"),O("لا أرد","No reply")],2,B("تشجيع الإبلاغ المبكر يحمي الشركة.","Encouraging early reporting protects the company."))]},
+{id:"t7",time:"15:00",from:B("سارة · مديرة الأمن السيبراني","Sara · CISO"),subj:B("حدّث متتبع الامتثال","Update the compliance tracker"),live:true,
+ body:B("حدّث حالة كل ضابط بحسب الدليل المرفق. مُطبَّق = 1، جزئيًا = 0.5، غير مُطبَّق = 0. التقييم: 90% فأكثر ممتثل، 70 إلى 89 ممتثل إلى حد كبير، 50 إلى 69 جزئيًا، أقل من 50 غير ممتثل.","Update each control's status from the evidence. Implemented = 1, Partially = 0.5, Not implemented = 0. Rating: 90% or more Compliant, 70 to 89 Largely, 50 to 69 Partially, below 50 Non-compliant."),
+ parts:[
+  ["C1","سياسة الأمن معتمدة ومنشورة","Security policy approved and published",0],["C2","المصادقة متعددة العوامل مفعّلة لـ 80% من المستخدمين","MFA enabled for 80% of users",1],["C3","لا توجد أداة لمراقبة السجلات","No log monitoring tool in place",2],["C4","التوعية نُفذت لكل الموظفين في مارس","Awareness training completed for all staff in March",0],["C5","النسخ تعمل يوميًا ولم تُستعد قط","Backups run daily but were never restored",1]
+ ].map(([c,a,e,x])=>S(B(c+": "+a,c+": "+e),[O("مُطبَّق","Implemented",x==0,1),O("جزئيًا","Partially",x==1,.5),O("غير مُطبَّق","Not implemented",x==2,0)],2,B("الحالة الصحيحة: "+["مُطبَّق","جزئيًا","غير مُطبَّق"][x],"Correct status: "+["Implemented","Partially","Not implemented"][x])))
+ .concat([S(B("ما التقييم العام؟","What is the overall rating?"),[O("ممتثل","Compliant"),O("ممتثل إلى حد كبير","Largely compliant"),O("ممتثل جزئيًا","Partially compliant",1),O("غير ممتثل","Non-compliant")],3,B("النسبة 60% تقع بين 50 و69.","60% falls between 50 and 69."))])},
+{id:"t8",time:"16:30",from:B("سارة · مديرة الأمن السيبراني","Sara · CISO"),subj:B("اجتماع الغد: أهم 3 مخاطر","Tomorrow's meeting: top 3 risks"),
+ body:B("سأعرض على الإدارة أهم ثلاثة مخاطر. اختر لي الأعلى درجة ثم قرر كيف نعرضها.","I will present the top three risks to management. Pick the highest scoring ones, then decide how we present them."),
+ doc:{h:[B("الخطر","Risk"),B("احتمالية × أثر","L × I"),B("الدرجة","Score")],r:[[B("فدية على خادم الملفات","Ransomware on the file server"),"4 × 5","20"],[B("انتهاء شهادة SSL","Expired SSL certificate"),"4 × 2","8"],[B("تصيد وسرقة بيانات دخول","Phishing and credential theft"),"5 × 3","15"],[B("حاسب محمول غير مشفّر","Unencrypted laptop"),"3 × 4","12"],[B("انقطاع مورد غير حرج","Non-critical vendor outage"),"2 × 2","4"],[B("هجوم حجب خدمة","DDoS on the portal"),"2 × 3","6"]]},
+ parts:[M(B("اختر أعلى ثلاثة مخاطر","Pick the top three risks"),[O("فدية على خادم الملفات (20)","Ransomware on the file server (20)",1),O("انتهاء شهادة SSL (8)","Expired SSL certificate (8)"),O("تصيد وسرقة بيانات دخول (15)","Phishing and credential theft (15)",1),O("حاسب محمول غير مشفّر (12)","Unencrypted laptop (12)",1),O("انقطاع مورد غير حرج (4)","Non-critical vendor outage (4)"),O("هجوم حجب خدمة (6)","DDoS on the portal (6)")],5,B("رتّب بحسب الدرجة: 20 ثم 15 ثم 12.","Rank by score: 20, then 15, then 12.")),
+  S(B("كيف تعرضها؟","How do you present them?"),[O("الثلاثة مع الدرجة والمعالجة المقترحة والمالك","The three with score, proposed treatment and owner",1),O("كل المخاطر في جدول طويل","All risks in one long spreadsheet"),O("خطر الفدية فقط دون تفاصيل","Only ransomware with no detail")],3,B("الإدارة تحتاج قرارًا واضحًا: ما الخطر وما الحل ومن المسؤول.","Management needs a clear decision: what, the fix and who owns it."))]}
+];
+const UI={
+ inbox:{ar:"البريد الوارد",en:"Inbox"},submit:{ar:"أرسل قراري",en:"Send my decision"},start:{ar:"ابدأ يومي",en:"Start my day"},
+ sent:{ar:"✅ تم إرسال ردك",en:"✅ Reply sent"},pts:{ar:"نقاط",en:"pts"},live:{ar:"النسبة الحالية",en:"Current percentage"},
+ newMail:{ar:"📩 بريد جديد",en:"📩 New email"},wrap:{ar:"ختام اليوم",en:"Day wrap-up"},sara:{ar:"سارة · مديرة الأمن السيبراني",en:"Sara · CISO"},
+ final:{ar:"النتيجة النهائية",en:"Final score"},dl:{ar:"تحميل تقرير اليوم",en:"Download daily report"},again:{ar:"ابدأ يومًا جديدًا",en:"Start a new day"},
+ need:{ar:"أجب عن كل الأسئلة أولًا",en:"Answer every question first"},
+ ranks:[[0,B("متدرب","Intern")],[50,B("محلل مبتدئ","Junior Analyst")],[70,B("محلل GRC","GRC Analyst")],[85,B("محلل أول","Senior Analyst")]],
+ fb:[[0,B("عدنا لبعض الأساسيات، راجع القرارات التي أخطأت فيها وجرّب يومًا جديدًا.","We have a few basics to revisit. Review the decisions you missed and try a new day.")],[50,B("بداية جيدة. بعض القرارات تحتاج حزمًا أكثر وتوثيقًا أدق.","A good start. Some decisions need firmer conditions and better documentation.")],[70,B("أداء جيد. قراراتك مهنية في أغلب المواقف.","Good work. Your decisions were professional in most situations.")],[85,B("أداء ممتاز. أريدك في كل اجتماع مخاطر.","Excellent. I want you in every risk meeting.")]]
+};
+const t=k=>UI[k][LANG];
+let ST={done:{},ans:{},sel:"t0",pts:{}};
+try{const s=JSON.parse(localStorage.getItem("wd-state")||"null");if(s&&s.done)ST=s}catch(e){}
+const save=()=>{try{localStorage.setItem("wd-state",JSON.stringify(ST))}catch(e){}};
+const order=TASKS.map(x=>x.id);
+const unlocked=()=>{const i=order.findIndex(id=>!ST.done[id]);return i<0?order.length:i+1};
+const allDone=()=>TASKS.every(x=>ST.done[x.id]);
+const wTotal=x=>x.parts.reduce((a,b)=>a+b.w,0);
+function partPts(pt,a){const ok=pt.o.map((o,i)=>o.ok?i:-1).filter(i=>i>=0);
+ if(pt.k==="single")return a!=null&&ok.includes(+a)?pt.w:0;
+ const c=(a||[]).map(Number);const r=c.filter(i=>ok.includes(i)).length,w=c.length-r;return Math.round(pt.w*Math.max(0,(r-w)/ok.length)*10)/10;}
+const taskPts=x=>x.parts?x.parts.reduce((a,pt,i)=>a+partPts(pt,(ST.ans[x.id]||[])[i]),0):0;
+const score=()=>{const tot=TASKS.reduce((a,x)=>a+(x.parts?wTotal(x):0),0);const got=TASKS.reduce((a,x)=>a+(ST.done[x.id]?taskPts(x):0),0);return Math.round(got/tot*100)};
+const band=(arr,s)=>{let r=arr[0][1];for(const [m,v] of arr)if(s>=m)r=v;return p(r)};
+function inbox(){const n=unlocked();
+ $("#inbox").innerHTML=`<h3>${t("inbox")}</h3>`+TASKS.slice(0,n).map(x=>`<button class="mail ${ST.sel===x.id?"act":""} ${ST.done[x.id]?"":"new"}" data-id="${x.id}"><small><span>${esc(p(x.from))}</span><span>${ST.done[x.id]?'<i class="tk">✓</i> ':""}${x.time}</span></small><b>${esc(p(x.subj))}</b></button>`).join("")+
+ (allDone()?`<button class="mail ${ST.sel==="end"?"act":""} new" data-id="end"><small><span>${esc(t("sara"))}</span><span>16:55</span></small><b>${esc(t("wrap"))}</b></button>`:"");
+ document.querySelectorAll(".mail").forEach(b=>b.onclick=()=>{ST.sel=b.dataset.id;save();render()});
+ const cur=ST.sel==="end"?"16:55":(TASKS.find(x=>x.id===ST.sel)||TASKS[0]).time;$("#clock").textContent=cur;}
+function docHtml(d){return `<div class="card"><table><thead><tr>${d.h.map(h=>`<th>${esc(p(h))}</th>`).join("")}</tr></thead><tbody>${d.r.map(r=>`<tr>${r.map(c=>`<td>${esc(typeof c==="object"?p(c):c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;}
+function partHtml(x,pt,i,done){const a=(ST.ans[x.id]||[])[i];const multi=pt.k==="multi";
+ const sel=multi?(a||[]).map(Number):(a!=null?[+a]:[]);
+ const opts=pt.o.map((o,j)=>{let cls="";if(done){const ch=sel.includes(j);cls=o.ok?(ch?"ok":"miss"):(ch?"bad":"")}
+  return `<label class="opt ${cls}"><input type="${multi?"checkbox":"radio"}" name="p${i}" value="${j}" ${sel.includes(j)?"checked":""} ${done?"disabled":""}><span>${esc(p(o.t))}</span></label>`}).join("");
+ const pts=done?`<span class="pts">${partPts(pt,a)}/${pt.w} ${t("pts")}</span>`:"";
+ return `<div class="card part" data-i="${i}">${pts}<h4>${esc(p(pt.q))}</h4>${opts}${done?`<div class="why">💡 ${esc(p(pt.why))}</div>`:""}</div>`;}
+function liveVal(x){const a=ST.ans[x.id]||[];let s=0,n=0;x.parts.slice(0,5).forEach((pt,i)=>{n++;if(a[i]!=null)s+=pt.o[+a[i]].v});return Math.round(s/n*100)}
+function render(){inbox();
+ if(ST.sel==="end"&&allDone())return renderEnd();
+ const x=TASKS.find(z=>z.id===ST.sel)||TASKS[0];const done=!!ST.done[x.id];
+ let h=`<div class="card"><div class="hd">${esc(p(x.from))} · ${x.time}</div><h2 class="sbj">${esc(p(x.subj))}</h2><div class="body">${esc(p(x.body))}</div></div>`;
+ if(x.doc)h+=docHtml(x.doc);
+ if(x.intro){h+=done?`<div class="card">${t("sent")}</div>`:`<button class="go" id="st">${t("start")}</button>`;$("#pane").innerHTML=h;const b=$("#st");if(b)b.onclick=()=>complete(x);return}
+ h+=x.parts.map((pt,i)=>partHtml(x,pt,i,done)).join("");
+ if(x.live)h+=`<div class="live" id="live">${t("live")}: ${liveVal(x)}%</div>`;
+ h+=done?`<div class="card">${t("sent")} · <b>${taskPts(x)}/${wTotal(x)}</b> ${t("pts")}</div>`:`<button class="go" id="sub" disabled>${t("submit")}</button>`;
+ $("#pane").innerHTML=h;if(done)return;
+ const ok=()=>x.parts.every((pt,i)=>{const a=(ST.ans[x.id]||[])[i];return pt.k==="multi"?(a&&a.length):a!=null});
+ const upd=()=>{$("#sub").disabled=!ok();const l=$("#live");if(l)l.textContent=`${t("live")}: ${liveVal(x)}%`};
+ document.querySelectorAll(".part").forEach(el=>{const i=+el.dataset.i,pt=x.parts[i];el.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{
+  const arr=ST.ans[x.id]=ST.ans[x.id]||[];
+  if(pt.k==="multi"){arr[i]=[...el.querySelectorAll("input:checked")].map(c=>c.value)}else arr[i]=inp.value;save();upd()})});
+ upd();$("#sub").onclick=()=>complete(x);}
+function complete(x){ST.done[x.id]=true;save();const nxt=TASKS[order.indexOf(x.id)+1];
+ if(nxt){ST.sel=nxt.id;toast(t("newMail")+" · "+nxt.time)}else{ST.sel="end";toast(t("newMail")+" · 16:55")}
+ save();render();window.scrollTo(0,0)}
+function toast(m){const e=$("#toast");e.textContent=m;e.style.display="block";setTimeout(()=>e.style.display="none",2500)}
+function report(){const s=score();const L=[`# ${LANG==="ar"?"تقرير اليوم":"Daily report"} · GRC Workday`,"",`- ${LANG==="ar"?"الدرجة":"Score"}: ${s}/100 (${band(UI.ranks,s)})`,""];
+ TASKS.filter(x=>x.parts).forEach(x=>{L.push(`## ${x.time} · ${p(x.subj)}`,"",`${LANG==="ar"?"من":"From"}: ${p(x.from)}`,"");
+  x.parts.forEach((pt,i)=>{const a=(ST.ans[x.id]||[])[i];const ch=(pt.k==="multi"?(a||[]):[a]).filter(v=>v!=null).map(v=>p(pt.o[+v].t));L.push(`- ${p(pt.q)}: ${ch.join("، ")||"-"}`.replace("، ",LANG==="ar"?"، ":", "))});
+  L.push("",`${LANG==="ar"?"نقاط":"Points"}: ${taskPts(x)}/${wTotal(x)}`,"")});return L.join("\n")}
+function renderEnd(){const s=score();
+ $("#pane").innerHTML=`<div class="card" style="text-align:center"><div class="hd">${esc(t("sara"))} · 16:55</div><h2 class="sbj">${esc(t("wrap"))}</h2><div>${esc(t("final"))}</div><div class="big">${s}</div><div style="font-size:20px">${esc(band(UI.ranks,s))}</div><p class="body">${esc(band(UI.fb,s))}</p>
+ <div class="row" style="justify-content:center"><button class="go" id="dl">${t("dl")}</button><button class="ghost" id="rs">${t("again")}</button></div></div>`;
+ $("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([report()],{type:"text/markdown"}));a.download="daily-report.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ $("#rs").onclick=()=>{ST={done:{},ans:{},sel:"t0",pts:{}};save();render()}}
+function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr"}
+$("#lang").onclick=()=>{LANG=LANG==="ar"?"en":"ar";try{localStorage.setItem("wd-lang",LANG)}catch(e){}applyLang();render()};
+applyLang();render();
+</script></body></html>

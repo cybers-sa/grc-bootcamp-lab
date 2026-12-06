@@ -253,6 +253,8 @@ class H(BaseHTTPRequestHandler):
         p = url.path
         if p in ("/", "/index.html"):
             return self.send_file(os.path.join(HERE, "index.html"), "text/html; charset=utf-8")
+        if p in ("/workday", "/arena"):
+            return self.send_file(os.path.join(LAB, p[1:], "index.html"), "text/html; charset=utf-8")
         if p == "/logo.jpg":
             return self.send_file(os.path.join(HERE, "logo.jpg"), "image/jpeg")
         if p == "/api/cases":

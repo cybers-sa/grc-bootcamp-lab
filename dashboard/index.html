@@ -237,6 +237,8 @@ const TXT = {
  showLog:{ar:"سجل التشغيل",en:"Startup log"},
  kTotal:{ar:"إجمالي القضايا",en:"Total cases"}, kNew:{ar:"جديدة",en:"New"}, kProg:{ar:"قيد العمل",en:"In progress"}, kDone:{ar:"منتهية",en:"Resolved"},
  sNew:{ar:"جديدة",en:"New"}, sProg:{ar:"قيد العمل",en:"In progress"}, sDone:{ar:"منتهية",en:"Resolved"},
+ wdTitle:{ar:"يوم عمل GRC",en:"GRC Workday"}, wdD:{ar:"يوم كامل كمحلل في شركة: بريد وطلبات وقرارات حقيقية، وتقرير في النهاية.",en:"A full day as an analyst: emails, requests and real decisions, with a report at the end."},
+ arTitle:{ar:"GRC Arena",en:"GRC Arena"}, arD:{ar:"ألعاب سريعة في المخاطر والضوابط والمعالجة.",en:"Fast games on risks, controls and treatment."}, play:{ar:"افتح",en:"Open"},
  how:{ar:"كيف تعمل؟",en:"How it works"},
  how1:{ar:"اقرأ التذكرة والبيانات",en:"Read the ticket and data"}, how1d:{ar:"كل قضية تحمل تذكرة وجداول بيانات للعمل عليها.",en:"Each case has a ticket and data tables to work on."},
  how2:{ar:"أجب وتحقق",en:"Answer and check"}, how2d:{ar:"اكتب إجابتك واضغط تحقق. تحصل على تلميح عند الخطأ.",en:"Write your answer and press Check. You get a hint when it is wrong."},
@@ -324,6 +326,9 @@ async function showHome(){
   $("#content").setAttribute("dir", dirAttr());
   $("#content").innerHTML = `<div id="platBox"></div>
     <div class="grid kpis mt">${kpi(all.length, tr("kTotal"), "var(--accent)")}${kpi(n("New"), tr("kNew"), "var(--high)")}${kpi(n("Progress"), tr("kProg"), "var(--medium)")}${kpi(n("Resolved"), tr("kDone"), "#4fc98a")}</div>
+    <div class="grid mt" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))" dir="${dirAttr()}">
+      <div class="card"><h3>${tr("wdTitle")}</h3><p class="count">${tr("wdD")}</p><a class="btn" href="/workday" target="_blank" rel="noopener" style="text-decoration:none">${tr("play")}</a></div>
+      <div class="card"><h3>${tr("arTitle")}</h3><p class="count">${tr("arD")}</p><a class="btn ghost" href="/arena" target="_blank" rel="noopener" style="text-decoration:none">${tr("play")}</a></div></div>
     <div class="card mt"><h3>${tr("how")}</h3><ol class="route">
       <li><span class="n">1</span><div><b>${tr("how1")}</b><span>${tr("how1d")}</span></div></li>
       <li><span class="n">2</span><div><b>${tr("how2")}</b><span>${tr("how2d")}</span></div></li>
