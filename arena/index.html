@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRC Arena</title><link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1016;--panel:#121a23;--panel2:#17212c;--line:#223040;--text:#dbe4ee;--muted:#8597aa;--accent:#3fb6c9;--ok:#3fbf7f;--bad:#e5484d;--warn:#e5c23d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.wrap{width:100%;max-width:720px;padding:20px 16px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.top b{font-size:20px}.top b span{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+.lang{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+h1{margin:0 0 6px;font-size:26px}p.sub{margin:0 0 18px;color:var(--muted)}
+.modes{display:grid;gap:12px}
+.mode{text-align:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--text);transition:.15s}
+.mode:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mode b{display:block;font-size:17px;margin-bottom:4px}.mode span{color:var(--muted);font-size:13.5px}
+.mode i{float:inline-end;font-style:normal;font-size:12px;color:var(--accent)}
+.hud{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.hud b{color:var(--text)}
+.bar{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--accent);width:100%;transition:width .1s linear}
+.q{font-size:20px;line-height:1.6;margin:0 0 6px}.meta{color:var(--muted);margin-bottom:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:14px 10px;font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{background:#0f2a1d;border-color:var(--ok)}.opt.bad{background:#2d1316;border-color:var(--bad)}
+.fb{margin-top:14px;min-height:22px;font-size:14.5px}
+.go{margin-top:12px;background:var(--accent);color:#04161a;border:0;border-radius:10px;padding:11px 20px;font-weight:700}
+.big{font-size:54px;font-weight:800;color:var(--accent);margin:4px 0}
+.rank{font-size:20px;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.best{color:var(--muted);font-size:13px;margin-top:6px}
+.foot{width:100%;border-top:1px solid var(--line);padding:14px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
+.who{display:flex;gap:10px;align-items:center;color:var(--text);text-decoration:none}.who img{width:34px;height:34px;border-radius:50%}
+.who b{display:block;font-size:13px}.who span{font-size:12px;color:var(--muted)}
+.social{display:flex;gap:10px}.social a{color:var(--muted);display:inline-flex}.social a:hover{color:var(--accent)}.social svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap">
+ <div class="top"><b>GRC <span>Arena</span></b><button class="lang" id="lang">EN | عربي</button></div>
+ <div id="app"></div>
+</div>
+<div class="foot"><a class="who" href="https://cybers-sa.com" target="_blank" rel="noopener"><img src="logo.jpg" alt="Cybers_SA"><div><b>Cybers_SA</b><span>@Cybers_SA</span></div></a><div class="social"><a href="https://x.com/Cybers_SA" target="_blank" rel="noopener" title="X" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L.1 1.2h7.6l5.2 6.9 6-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg></a><a href="https://www.linkedin.com/company/cybers-sa" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a><a href="https://whatsapp.com/channel/0029VbE3hTSGufIprSJ8ml3i" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3z"/></svg></a><a href="https://t.me/Cybers_SA" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M23.9 3.5 20.3 20.6c-.3 1.2-1 1.5-2 .9l-5.5-4-2.6 2.5c-.3.3-.5.5-1.1.5l.4-5.6L19.7 5.6c.4-.4-.1-.6-.7-.2L6.4 13.3.9 11.6c-1.2-.4-1.2-1.2.3-1.7L22.4 1.7c1-.4 1.9.2 1.5 1.8z"/></svg></a><a href="https://github.com/cybers-sa" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a><a href="https://cybers-sa.com" target="_blank" rel="noopener" title="Website" aria-label="Website"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm7.9 7.2h-3.4a18 18 0 0 0-1.4-4.6 9.7 9.7 0 0 1 4.8 4.6zM12 2.3c.9 1.3 1.7 3 2.2 4.9H9.8c.5-1.9 1.3-3.6 2.2-4.9zM2.6 14.4a9.6 9.6 0 0 1 0-4.8h3.8a20 20 0 0 0 0 4.8H2.6zm1.5 2.4h3.4c.3 1.7.8 3.3 1.4 4.6a9.7 9.7 0 0 1-4.8-4.6zm3.4-9.6H4.1a9.7 9.7 0 0 1 4.8-4.6c-.6 1.3-1.1 2.9-1.4 4.6zM12 21.7c-.9-1.3-1.7-3-2.2-4.9h4.4c-.5 1.9-1.3 3.6-2.2 4.9zm2.6-7.3H9.4a17.6 17.6 0 0 1 0-4.8h5.2a17.6 17.6 0 0 1 0 4.8zm.5 7a18 18 0 0 0 1.4-4.6h3.4a9.7 9.7 0 0 1-4.8 4.6zm2.5-7a20 20 0 0 0 0-4.8h3.8a9.6 9.6 0 0 1 0 4.8h-3.8z"/></svg></a></div></div>
+<script>
+const DATA={"risks": [{"ar": "برنامج فدية على خادم الملفات", "en": "Ransomware on the file server", "l": 4, "i": 5}, {"ar": "فقدان حاسب محمول غير مشفّر", "en": "Lost unencrypted laptop", "l": 3, "i": 4}, {"ar": "انتهاء شهادة SSL للموقع", "en": "Expired website SSL certificate", "l": 4, "i": 2}, {"ar": "انقطاع خدمة مورّد أداة غير حرجة", "en": "Outage of a non-critical vendor tool", "l": 2, "i": 2}, {"ar": "تصيد ينتج عنه سرقة بيانات دخول", "en": "Phishing leading to credential theft", "l": 5, "i": 3}, {"ar": "تسريب قاعدة بيانات العملاء", "en": "Customer database leak", "l": 3, "i": 5}, {"ar": "فشل مكيّف غرفة الخوادم", "en": "Server room cooling failure", "l": 2, "i": 4}, {"ar": "استخدام موظف لخدمة تخزين غير معتمدة", "en": "Employee using an unapproved storage service", "l": 4, "i": 3}, {"ar": "ثغرة حرجة في خادم معزول عن الإنترنت", "en": "Critical flaw on an offline server", "l": 1, "i": 5}, {"ar": "طابعة بكلمة مرور افتراضية", "en": "Printer with a default password", "l": 3, "i": 1}, {"ar": "حذف عرضي لملف مشترك له نسخة احتياطية", "en": "Accidental deletion of a backed-up shared file", "l": 3, "i": 1}, {"ar": "هجوم حجب خدمة على بوابة العملاء", "en": "DDoS on the customer portal", "l": 4, "i": 4}], "cm": [{"ar": "لا يوجد برنامج توعية للموظفين", "en": "No staff awareness program", "k": "aw"}, {"ar": "النسخ الاحتياطية لا تُستعاد ولا تُختبر", "en": "Backups are never restored or tested", "k": "bk"}, {"ar": "موردون بلا بنود أمن سيبراني في العقود", "en": "Suppliers without cybersecurity clauses in contracts", "k": "tp"}, {"ar": "مستخدمون بصلاحيات إدارية لا يحتاجونها", "en": "Users with admin rights they do not need", "k": "iam"}, {"ar": "لا يوجد تقييم دوري للمخاطر", "en": "No periodic risk assessment", "k": "rm"}, {"ar": "سجلات الأمان لا تُجمع ولا تُراقب", "en": "Security logs are not collected or monitored", "k": "log"}, {"ar": "لا توجد خطة موثقة للتعامل مع الحوادث", "en": "No documented incident handling plan", "k": "inc"}, {"ar": "كلمات المرور تُشارك بين الموظفين", "en": "Passwords are shared between employees", "k": "iam"}, {"ar": "لم يُدرَّب الموظفون على اكتشاف رسائل التصيد", "en": "Staff are not trained to spot phishing", "k": "aw"}, {"ar": "لا اختبار لاستمرارية الأعمال بعد الكوارث", "en": "Business continuity is never tested after disasters", "k": "bc"}, {"ar": "لا يوجد حصر لتقييمات أمن الشركاء الخارجيين", "en": "No security assessment of external partners", "k": "tp"}, {"ar": "تنبيهات الأنظمة تُهمَل ولا يتابعها أحد", "en": "System alerts are ignored and nobody follows up", "k": "log"}], "cmopts": {"aw": {"ar": "التوعية والتدريب", "en": "Awareness and Training"}, "bk": {"ar": "النسخ الاحتياطي والاستعادة", "en": "Backup and Recovery"}, "tp": {"ar": "الأطراف الخارجية", "en": "Third-Party Cybersecurity"}, "iam": {"ar": "إدارة الهويات والصلاحيات", "en": "Identity and Access"}, "rm": {"ar": "إدارة المخاطر", "en": "Risk Management"}, "log": {"ar": "السجلات والمراقبة", "en": "Event Logs and Monitoring"}, "inc": {"ar": "إدارة الحوادث والتهديدات", "en": "Incident and Threat Management"}, "bc": {"ar": "استمرارية الأعمال", "en": "Business Continuity"}}, "tp": [{"ar": "تفعيل تشفير القرص على الحواسب المحمولة", "en": "Enabling disk encryption on laptops", "k": "mit"}, {"ar": "شراء تأمين سيبراني يغطي خسائر الفدية", "en": "Buying cyber insurance to cover ransomware losses", "k": "tra"}, {"ar": "إيقاف خدمة قديمة لا يمكن تأمينها وإلغاء استخدامها", "en": "Retiring an old service that cannot be secured", "k": "avo"}, {"ar": "خطر منخفض جدًا تكلفة معالجته أعلى من أثره، فتقرر المتابعة فقط", "en": "A very low risk costing more to fix than its impact, so you only monitor it", "k": "acc"}, {"ar": "نقل تشغيل نظام إلى مزود سحابي يتحمل مسؤولية التشغيل مع عقد يضمن الخدمة", "en": "Moving a system to a cloud provider that carries operation under a service contract", "k": "tra"}, {"ar": "تطبيق المصادقة متعددة العوامل على الوصول عن بُعد", "en": "Applying multi-factor authentication to remote access", "k": "mit"}, {"ar": "عدم جمع بيانات حساسة لا تحتاجها الشركة أصلًا", "en": "Not collecting sensitive data the company does not need", "k": "avo"}, {"ar": "توقيع قبول رسمي من الإدارة لخطر متبقٍّ بعد المعالجة", "en": "Formal management sign-off on a residual risk after treatment", "k": "acc"}], "tpn": {"mit": {"ar": "تخفيف", "en": "Mitigate"}, "tra": {"ar": "نقل", "en": "Transfer"}, "avo": {"ar": "تجنب", "en": "Avoid"}, "acc": {"ar": "قبول", "en": "Accept"}}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let LANG="ar";try{LANG=localStorage.getItem("arena-lang")||"ar"}catch(e){}
+const T={
+ sub:{ar:"ألعاب سريعة في الحوكمة والمخاطر والامتثال. اختر وضعًا وجرّب رقمك القياسي.",en:"Fast games on governance, risk and compliance. Pick a mode and beat your best score."},
+ m1:{ar:"سباق المخاطر",en:"Risk Rush"},m1d:{ar:"احسب درجة الخطر (الاحتمالية × الأثر) واختر مستواه.",en:"Work out the risk score (likelihood × impact) and pick its level."},
+ m2:{ar:"مطابقة الضوابط",en:"Control Match"},m2d:{ar:"اربط كل ملاحظة تدقيق بالمكوّن المناسب في ضوابط ECC-2:2024.",en:"Match each audit finding to the right ECC-2:2024 subdomain."},
+ m3:{ar:"اختيار المعالجة",en:"Treatment Pick"},m3d:{ar:"حدّد نوع معالجة الخطر: تخفيف أو نقل أو تجنب أو قبول.",en:"Pick the risk treatment: mitigate, transfer, avoid or accept."},
+ m4:{ar:"الحلبة المختلطة",en:"Mixed Arena"},m4d:{ar:"أسئلة من الأوضاع الثلاثة معًا.",en:"Questions from all three modes."},
+ q:{ar:"سؤال",en:"Question"},score:{ar:"النقاط",en:"Score"},streak:{ar:"سلسلة",en:"Streak"},
+ ok:{ar:"✅ صحيح",en:"✅ Correct"},bad:{ar:"❌ خطأ",en:"❌ Wrong"},late:{ar:"⏱️ انتهى الوقت",en:"⏱️ Time is up"},next:{ar:"التالي",en:"Next"},finish:{ar:"النتيجة",en:"Result"},
+ lik:{ar:"الاحتمالية",en:"Likelihood"},imp:{ar:"الأثر",en:"Impact"},
+ rq:{ar:"ما مستوى هذا الخطر؟",en:"What is the level of this risk?"},
+ cq:{ar:"أي مكوّن يعالج هذه الملاحظة؟",en:"Which subdomain addresses this finding?"},
+ tq:{ar:"أي نوع معالجة هذا؟",en:"Which treatment type is this?"},
+ lv:{L:{ar:"منخفض",en:"Low"},M:{ar:"متوسط",en:"Medium"},H:{ar:"عالٍ",en:"High"},C:{ar:"حرج",en:"Critical"}},
+ res:{ar:"النتيجة النهائية",en:"Final score"},correctN:{ar:"إجابات صحيحة",en:"correct answers"},bestS:{ar:"أفضل نتيجة",en:"Best score"},newBest:{ar:"🎉 رقم قياسي جديد",en:"🎉 New best"},
+ again:{ar:"العب مرة أخرى",en:"Play again"},menu:{ar:"القائمة",en:"Menu"},share:{ar:"نسخ نتيجتي",en:"Copy my result"},copied:{ar:"تم النسخ",en:"Copied"},
+ ranks:[[0,{ar:"متدرب",en:"Trainee"}],[400,{ar:"محلل",en:"Analyst"}],[800,{ar:"مدقق",en:"Auditor"}],[1200,{ar:"مدير مخاطر",en:"Risk Manager"}],[1600,{ar:"مسؤول الحوكمة",en:"GRC Lead"}]]
+};
+const t=k=>(T[k]||{})[LANG]||k, p=o=>o[LANG];
+const level=s=>s>=17?"C":s>=10?"H":s>=5?"M":"L";
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const best=m=>{try{return +localStorage.getItem("arena-best-"+m)||0}catch(e){return 0}};
+const setBest=(m,v)=>{try{localStorage.setItem("arena-best-"+m,v)}catch(e){}};
+const N=10, TIME=15;
+let G=null,timer=null;
+function menu(){clearInterval(timer);G=null;
+ $("#app").innerHTML=`<h1>GRC Arena</h1><p class="sub">${t("sub")}</p><div class="modes">`+
+ ["risk","cm","tp","mix"].map((m,i)=>`<button class="mode" data-m="${m}"><i>${t("bestS")}: ${best(m)}</i><b>${t("m"+(i+1))}</b><span>${t("m"+(i+1)+"d")}</span></button>`).join("")+`</div>`;
+ document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));}
+function mkRisk(r){const s=r.l*r.i,c=level(s);return{kind:"risk",txt:p(r),meta:`${t("lik")} ${r.l} · ${t("imp")} ${r.i}`,ask:t("rq"),
+ opts:["L","M","H","C"].map(x=>({id:x,label:T.lv[x][LANG]})),ans:c,fb:`${r.l} × ${r.i} = ${s} → ${T.lv[c][LANG]}`};}
+function mkCm(c){const ks=Object.keys(DATA.cmopts).filter(k=>k!==c.k);const o=shuf(ks).slice(0,3).concat(c.k);
+ return{kind:"cm",txt:p(c),meta:"",ask:t("cq"),opts:shuf(o).map(k=>({id:k,label:p(DATA.cmopts[k])})),ans:c.k,fb:p(DATA.cmopts[c.k])};}
+function mkTp(c){return{kind:"tp",txt:p(c),meta:"",ask:t("tq"),opts:["mit","tra","avo","acc"].map(k=>({id:k,label:p(DATA.tpn[k])})),ans:c.k,fb:p(DATA.tpn[c.k])};}
+function build(m){const R=DATA.risks.map(mkRisk),C=DATA.cm.map(mkCm),P=DATA.tp.map(mkTp);
+ if(m==="risk")return shuf(R).slice(0,N);if(m==="cm")return shuf(C).slice(0,N);if(m==="tp")return shuf(P).slice(0,N);
+ return shuf(shuf(R).slice(0,4).concat(shuf(C).slice(0,3),shuf(P).slice(0,3)));}
+function start(m){G={m,i:0,score:0,ok:0,streak:0,qs:build(m),t0:0,left:TIME,done:false};
+ // keep raw data so language switch can rebuild texts
+ G.raw=G.qs.map(q=>({kind:q.kind,txt:q.txt}));ask();}
+function ask(){const q=G.qs[G.i];G.done=false;G.left=TIME;
+ $("#app").innerHTML=`<div class="hud"><span>${t("q")} <b>${G.i+1}/${G.qs.length}</b></span><span>${t("streak")} <b>${G.streak}🔥</b></span><span>${t("score")} <b>${G.score}</b></span></div>
+ <div class="bar"><i id="bar"></i></div><div class="card"><div class="q">${esc(q.txt)}</div><div class="meta">${esc(q.meta)}</div><div class="meta">${esc(q.ask)}</div>
+ <div class="opts">${q.opts.map(o=>`<button class="opt" data-id="${o.id}">${esc(o.label)}</button>`).join("")}</div><div class="fb" id="fb"></div><div id="nx"></div></div>`;
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b.dataset.id));
+ const t0=Date.now();clearInterval(timer);timer=setInterval(()=>{G.left=Math.max(0,TIME-(Date.now()-t0)/1000);const bar=$("#bar");if(bar)bar.style.width=(G.left/TIME*100)+"%";if(G.left<=0)pick(null)},100);}
+function pick(id){if(G.done)return;G.done=true;clearInterval(timer);const q=G.qs[G.i];const good=id===q.ans;
+ document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.id===q.ans)b.classList.add("ok");else if(b.dataset.id===id)b.classList.add("bad")});
+ if(good){G.streak++;G.ok++;const gain=100+Math.round(G.left*4)+Math.min(G.streak-1,5)*10;G.score+=gain;}else G.streak=0;
+ $("#fb").innerHTML=(id===null?t("late"):good?t("ok"):t("bad"))+" · "+esc(q.fb);
+ $("#nx").innerHTML=`<button class="go" id="go">${G.i+1>=G.qs.length?t("finish"):t("next")}</button>`;
+ $("#go").onclick=()=>{G.i++;G.i>=G.qs.length?end():ask()};$("#go").focus();}
+function rank(s){let r=T.ranks[0][1];for(const [m,n] of T.ranks)if(s>=m)r=n;return r[LANG]}
+function end(){const b=best(G.m),nb=G.score>b;if(nb)setBest(G.m,G.score);
+ const txt=`GRC Arena · ${t(({risk:"m1",cm:"m2",tp:"m3",mix:"m4"})[G.m])}\n${t("score")}: ${G.score} · ${rank(G.score)}\n${G.ok}/${G.qs.length} ${t("correctN")}\nhttps://cybers-sa.github.io/grc-bootcamp-lab/arena/`;
+ $("#app").innerHTML=`<div class="card" style="text-align:center"><div class="rank">${rank(G.score)}</div><div class="big">${G.score}</div>
+ <div>${G.ok}/${G.qs.length} ${t("correctN")}</div><div class="best">${nb?t("newBest"):t("bestS")+": "+b}</div>
+ <div class="row" style="justify-content:center"><button class="go" id="again">${t("again")}</button><button class="ghost" id="shr">${t("share")}</button><button class="ghost" id="mn">${t("menu")}</button></div></div>`;
+ $("#again").onclick=()=>start(G.m);$("#mn").onclick=menu;
+ $("#shr").onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("#shr").textContent=t("copied")}catch(e){}};}
+function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";}
+$("#lang").onclick=()=>{LANG=LANG==="ar"?"en":"ar";try{localStorage.setItem("arena-lang",LANG)}catch(e){}applyLang();menu();};
+applyLang();menu();
+</script></body></html>
