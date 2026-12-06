@@ -7,7 +7,7 @@
 | الجزء | الوصف | الفتح |
 | --- | --- | --- |
 | [١. المختبر والقضايا](#١-المختبر-والقضايا) | منصة CISO Assistant مع ضوابط ECC-2:2024 ولوحة تحكم وثلاث قضايا عملية | [تشغيل في Codespaces](https://codespaces.new/cybers-sa/grc-bootcamp-lab?hide_repo_select=true&ref=main&geo=EuropeWest&machine=basicLinux32gb) |
-| [٢. GRC Workday](#٢-grc-workday) | يوم عمل كامل لمحلل GRC بقرارات حقيقية وتقرير في النهاية | [فتح الصفحة](https://cybers-sa.github.io/grc-bootcamp-lab/workday/) |
+| [٢. GRC Workday](#٢-grc-workday) | يوم عمل كامل لأخصائي GRC بقرارات حقيقية وتقرير في النهاية | [فتح الصفحة](https://cybers-sa.github.io/grc-bootcamp-lab/workday/) |
 | [٣. GRC Arena](#٣-grc-arena) | ألعاب سريعة في المخاطر والضوابط والمعالجة | [فتح الصفحة](https://cybers-sa.github.io/grc-bootcamp-lab/arena/) |
 
 ---
@@ -110,7 +110,7 @@ bash start.sh
 
 ## ٢. GRC Workday
 
-محاكاة يوم عمل كامل لمحلل GRC في شركة: ثمانية طلبات بريد من تقنية المعلومات والمشتريات والمطورين والمدقق الخارجي، وكل طلب يحتاج قرارًا عمليًا:
+محاكاة يوم عمل كامل لأخصائي GRC في شركة: ثمانية طلبات بريد من تقنية المعلومات والمشتريات والمطورين والمدقق الخارجي، وكل طلب يحتاج قرارًا عمليًا:
 
 - تقييم خطر ومعالجته
 - مراجعة مورد جديد
