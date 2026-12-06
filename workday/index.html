@@ -212,6 +212,7 @@ textarea:focus,input:focus,select:focus{outline:1px solid var(--accent);border-c
 .hud{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);margin-bottom:10px}.hud b{color:var(--text)}
 .tbar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-bottom:14px}.tbar i{display:block;height:100%;background:var(--accent);width:100%}
 @media(max-width:800px){.app{grid-template-columns:1fr;height:auto}aside{border:0;border-bottom:1px solid var(--line)}main{overflow:visible}.opts{grid-template-columns:1fr}}
+.case-btn.locked{opacity:.45;cursor:not-allowed}.content>*{max-width:880px;margin-inline:auto}.section-title{font-weight:700;margin:18px 0 10px;color:var(--text)}.mono{font-family:var(--mono)}
 </style></head><body>
 <div class="app">
   <aside>
@@ -282,7 +283,18 @@ const TASKS=[
  parts:[M(B("اختر أعلى ثلاثة مخاطر","Pick the top three risks"),[O("فدية على خادم الملفات (20)","Ransomware on the file server (20)",1),O("انتهاء شهادة SSL (8)","Expired SSL certificate (8)"),O("تصيد وسرقة بيانات دخول (15)","Phishing and credential theft (15)",1),O("حاسب محمول غير مشفّر (12)","Unencrypted laptop (12)",1),O("انقطاع مورد غير حرج (4)","Non-critical vendor outage (4)"),O("هجوم حجب خدمة (6)","DDoS on the portal (6)")],5,B("رتّب بحسب الدرجة: 20 ثم 15 ثم 12.","Rank by score: 20, then 15, then 12.")),
   S(B("كيف تعرضها؟","How do you present them?"),[O("الثلاثة مع الدرجة والمعالجة المقترحة والمالك","The three with score, proposed treatment and owner",1),O("كل المخاطر في جدول طويل","All risks in one long spreadsheet"),O("خطر الفدية فقط دون تفاصيل","Only ransomware with no detail")],3,B("الإدارة تحتاج قرارًا واضحًا: ما الخطر وما الحل ومن المسؤول.","Management needs a clear decision: what, the fix and who owns it."))]}
 ];
+const TOPIC={t0:B("بداية اليوم","Day start"),t1:B("تقييم المخاطر","Risk assessment"),t2:B("مراجعة المورد","Vendor review"),t3:B("طلب استثناء","Exception request"),t4:B("أدلة التدقيق","Audit evidence"),t5:B("مراجعة السياسة","Policy review"),t6:B("حادثة تصيد","Phishing incident"),t7:B("متتبع الامتثال","Compliance tracking"),t8:B("التقرير للإدارة","Management reporting")};
+const GOAL={t1:B("سجّل الخطر وحدّد درجته ومعالجته ومسار التصعيد.","Score the risk, choose its treatment and the escalation path."),t2:B("حدّد ملاحظات المورد وأصدر قرارًا مهنيًا.","Identify the vendor concerns and issue a professional decision."),t3:B("قرّر في طلب الاستثناء وحدّد الشروط ومن يعتمده.","Decide on the exception, set the conditions and the approver."),t4:B("اختر الأدلة المناسبة وتعامل بنزاهة مع الفجوة.","Pick the right evidence and handle the gap with integrity."),t5:B("اكشف الثغرات في السياسة وحدّد الخطوة التالية.","Spot the policy gaps and set the next step."),t6:B("صنّف الحادثة ونفّذ الاحتواء ورد على الموظف.","Classify the incident, contain it and reply to the employee."),t7:B("حدّث حالة كل ضابط واحسب التقييم العام.","Update each control status and rate the overall result."),t8:B("اختر أهم المخاطر وحدّد طريقة العرض.","Pick the top risks and decide how to present them.")};
+const SKILL={t1:B("تقييم المخاطر","Risk assessment"),t2:B("مخاطر الأطراف الخارجية","Third-party risk"),t3:B("إدارة الاستثناءات","Exception management"),t4:B("التدقيق والأدلة","Audit and evidence"),t5:B("مراجعة السياسات","Policy review"),t6:B("الاستجابة للحوادث","Incident response"),t7:B("قياس الامتثال","Compliance measurement"),t8:B("التقارير للإدارة","Management reporting")};
 const UI={
+ step:{ar:"السؤال",en:"Question"},of:{ar:"من",en:"of"},next:{ar:"التالي",en:"Next"},back:{ar:"السابق",en:"Back"},goal:{ar:"المطلوب منك",en:"Your task"},casefile:{ar:"ملف الحالة",en:"Case file"},
+ plan:{ar:"خطة اليوم",en:"Today's plan"},howT:{ar:"كيف يعمل التدريب؟",en:"How the training works"},
+ how1:{ar:"اقرأ البريد وملف الحالة",en:"Read the email and case file"},how1d:{ar:"كل مهمة تبدأ بطلب من زميل مع بيانات مرجعية.",en:"Each task starts with a colleague's request and reference data."},
+ how2:{ar:"أجب خطوة بخطوة",en:"Answer step by step"},how2d:{ar:"سؤال واحد في كل خطوة، ويمكنك الرجوع قبل الإرسال.",en:"One question per step; you can go back before sending."},
+ how3:{ar:"أرسل قرارك وراجع النتيجة",en:"Send your decision and review"},how3d:{ar:"تظهر الإجابة الصحيحة وسببها، ثم تنتقل للمهمة التالية.",en:"You see the correct answer and the reason, then move to the next task."},
+ how4:{ar:"احصل على تقرير اليوم",en:"Get your daily report"},how4d:{ar:"في نهاية اليوم درجة ورتبة وتقرير يُحمَّل.",en:"At the end of the day you get a score, a rank and a downloadable report."},
+ cTime:{ar:"الوقت",en:"Time"},cTask:{ar:"المهمة",en:"Task"},cSkill:{ar:"المهارة",en:"Skill"},
+ nextTask:{ar:"المهمة التالية",en:"Next task"},finishDay:{ar:"إنهاء اليوم",en:"Finish the day"},taskRes:{ar:"نتيجة هذه المهمة",en:"Task result"},locked:{ar:"تُفتح بعد إنجاز السابقة",en:"Unlocks after the previous task"},
  start0:{ar:"بداية اليوم",en:"Day start"},prog:{ar:"تقدم اليوم",en:"Day progress"},
  inbox:{ar:"البريد الوارد",en:"Inbox"},submit:{ar:"أرسل قراري",en:"Send my decision"},start:{ar:"ابدأ يومي",en:"Start my day"},
  sent:{ar:"✅ تم إرسال ردك",en:"✅ Reply sent"},pts:{ar:"نقاط",en:"pts"},live:{ar:"النسبة الحالية",en:"Current percentage"},
@@ -293,8 +305,8 @@ const UI={
  fb:[[0,B("عدنا لبعض الأساسيات، راجع القرارات التي أخطأت فيها وجرّب يومًا جديدًا.","We have a few basics to revisit. Review the decisions you missed and try a new day.")],[50,B("بداية جيدة. بعض القرارات تحتاج حزمًا أكثر وتوثيقًا أدق.","A good start. Some decisions need firmer conditions and better documentation.")],[70,B("أداء جيد. قراراتك مهنية في أغلب المواقف.","Good work. Your decisions were professional in most situations.")],[85,B("أداء ممتاز. أريدك في كل اجتماع مخاطر.","Excellent. I want you in every risk meeting.")]]
 };
 const t=k=>UI[k][LANG];
-let ST={done:{},ans:{},sel:"t0",pts:{}};
-try{const s=JSON.parse(localStorage.getItem("wd-state")||"null");if(s&&s.done)ST=s}catch(e){}
+let ST={done:{},ans:{},sel:"t0",pts:{},step:{}};
+try{const s=JSON.parse(localStorage.getItem("wd-state")||"null");if(s&&s.done){ST=s;ST.step=ST.step||{}}}catch(e){}
 const save=()=>{try{localStorage.setItem("wd-state",JSON.stringify(ST))}catch(e){}};
 const order=TASKS.map(x=>x.id);
 const unlocked=()=>{const i=order.findIndex(id=>!ST.done[id]);return i<0?order.length:i+1};
@@ -308,39 +320,58 @@ const score=()=>{const tot=TASKS.reduce((a,x)=>a+(x.parts?wTotal(x):0),0);const 
 const band=(arr,s)=>{let r=arr[0][1];for(const [m,v] of arr)if(s>=m)r=v;return p(r)};
 function inbox(){const n=unlocked();
  $("#home").textContent=t("start0");
- $("#cases").innerHTML=`<div class="group">${t("inbox")}</div>`+TASKS.slice(0,n).map(x=>`<button class="case-btn ${ST.sel===x.id?"active":""}" data-id="${x.id}"><span class="num">${x.time}</span><span class="t">${esc(p(x.subj))}</span><span class="meta"><i class="dot ${ST.done[x.id]?"on":""}"></i>${esc(p(x.from))}</span></button>`).join("")+
- (allDone()?`<button class="case-btn ${ST.sel==="end"?"active":""}" data-id="end"><span class="num">16:55</span><span class="t">${esc(t("wrap"))}</span><span class="meta"><i class="dot"></i>${esc(t("sara"))}</span></button>`:"");
- document.querySelectorAll(".case-btn").forEach(b=>b.onclick=()=>{ST.sel=b.dataset.id;save();render()});
- const x=TASKS.find(z=>z.id===ST.sel),end=ST.sel==="end";const real=TASKS.filter(z=>z.parts),dn=real.filter(z=>ST.done[z.id]).length;
- $("#head").innerHTML=`<div class="head-row"><div><h1>${esc(end?t("wrap"):p(x.subj))}</h1><div class="sub"><span>🕒 ${end?"16:55":x.time}</span><span>${esc(end?t("sara"):p(x.from))}</span></div></div><div style="min-width:160px"><div class="sub" style="justify-content:space-between"><span>${t("prog")}</span><span>${dn}/${real.length}</span></div><div class="qbar" style="margin-top:6px"><i style="width:${Math.round(dn/real.length*100)}%"></i></div></div></div><div style="height:14px"></div>`;}
+ const real=TASKS.filter(z=>z.parts);
+ $("#cases").innerHTML=`<div class="group">${t("plan")}</div>`+TASKS.filter(z=>z.parts).map((x,i)=>{const lk=order.indexOf(x.id)>=n,dn=ST.done[x.id];
+  return `<button class="case-btn ${ST.sel===x.id?"active":""} ${lk?"locked":""}" data-id="${x.id}" ${lk?"disabled":""}><span class="num">${x.time} ${dn?"✓":(lk?"🔒":"")}</span><span class="t">${i+1}. ${esc(p(TOPIC[x.id]))}</span><span class="meta">${esc(p(x.from))}</span></button>`}).join("")+
+ `<button class="case-btn ${ST.sel==="end"?"active":""} ${allDone()?"":"locked"}" data-id="end" ${allDone()?"":"disabled"}><span class="num">16:55 ${allDone()?"":"🔒"}</span><span class="t">${esc(t("wrap"))}</span><span class="meta">${esc(t("sara"))}</span></button>`;
+ document.querySelectorAll(".case-btn:not([disabled])").forEach(b=>b.onclick=()=>{ST.sel=b.dataset.id;save();render()});
+ const x=TASKS.find(z=>z.id===ST.sel),end=ST.sel==="end";const dn=real.filter(z=>ST.done[z.id]).length;
+ const idx=x&&x.parts?real.indexOf(x)+1:0;
+ $("#head").innerHTML=`<div class="head-row"><div><h1>${esc(end?t("wrap"):(x.intro?p(TOPIC.t0):`${idx}. ${p(TOPIC[x.id])}`))}</h1><div class="sub"><span>🕒 ${end?"16:55":x.time}</span><span>${esc(end?t("sara"):p(x.from))}</span></div></div><div style="min-width:170px"><div class="sub" style="justify-content:space-between"><span>${t("prog")}</span><span>${dn}/${real.length}</span></div><div class="qbar" style="margin-top:6px"><i style="width:${Math.round(dn/real.length*100)}%"></i></div></div></div><div style="height:14px"></div>`;}
 function docHtml(d){return `<div class="wrap"><table><thead><tr>${d.h.map(h=>`<th>${esc(p(h))}</th>`).join("")}</tr></thead><tbody>${d.r.map(r=>`<tr>${r.map(c=>`<td>${esc(typeof c==="object"?p(c):c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;}
 function partHtml(x,pt,i,done){const a=(ST.ans[x.id]||[])[i];const multi=pt.k==="multi";
  const sel=multi?(a||[]).map(Number):(a!=null?[+a]:[]);
  const opts=pt.o.map((o,j)=>{let cls="";if(done){const ch=sel.includes(j);cls=o.ok?(ch?"ok":"miss"):(ch?"bad":"")}
   return `<label class="opt ${cls}"><input type="${multi?"checkbox":"radio"}" name="p${i}" value="${j}" ${sel.includes(j)?"checked":""} ${done?"disabled":""}><span>${esc(p(o.t))}</span></label>`}).join("");
  const pts=done?`<span class="pts">${partPts(pt,a)}/${pt.w} ${t("pts")}</span>`:"";
- return `<div class="card part" data-i="${i}">${pts}<h4>${esc(p(pt.q))}</h4>${opts}${done?`<div class="why">💡 ${esc(p(pt.why))}</div>`:""}</div>`;}
+ const hint=!done&&multi?`<div class="why">${LANG==="ar"?"يمكن اختيار أكثر من إجابة":"You can select more than one answer"}</div>`:"";
+ return `<div class="card part" data-i="${i}">${pts}<h4>${esc(p(pt.q))}</h4>${hint}${opts}${done?`<div class="why">💡 ${esc(p(pt.why))}</div>`:""}</div>`;}
 function liveVal(x){const a=ST.ans[x.id]||[];let s=0,n=0;x.parts.slice(0,5).forEach((pt,i)=>{n++;if(a[i]!=null)s+=pt.o[+a[i]].v});return Math.round(s/n*100)}
+function caseFile(x){let h=`<div class="card"><div class="hd">📩 ${esc(p(x.from))} · ${x.time}</div><div class="body">${esc(p(x.body))}</div></div>`;
+ if(GOAL[x.id])h+=`<div class="card" style="border-color:var(--accent)"><b>${t("goal")}:</b> ${esc(p(GOAL[x.id]))}</div>`;
+ if(x.doc)h+=`<div class="hd" style="margin:6px 2px">${t("casefile")}</div>`+docHtml(x.doc);return h}
+function renderIntro(x,done){
+ const rows=TASKS.filter(z=>z.parts).map((z,i)=>`<tr><td class="mono">${z.time}</td><td>${i+1}. ${esc(p(TOPIC[z.id]))}</td><td>${esc(p(SKILL[z.id]))}</td></tr>`).join("");
+ $("#content").innerHTML=`<div class="card"><div class="hd">📩 ${esc(p(x.from))} · ${x.time}</div><div class="body">${esc(p(x.body))}</div></div>
+ <div class="card"><h3>${t("howT")}</h3><ol class="route">${[1,2,3,4].map(n=>`<li><span class="n">${n}</span><div><b>${t("how"+n)}</b><span>${t("how"+n+"d")}</span></div></li>`).join("")}</ol></div>
+ <div class="card"><h3>${t("plan")}</h3><div class="wrap"><table><thead><tr><th>${t("cTime")}</th><th>${t("cTask")}</th><th>${t("cSkill")}</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+ ${done?`<button class="btn" id="go1">${t("nextTask")}</button>`:`<button class="btn" id="st">${t("start")}</button>`}`;
+ const b=$("#st");if(b)b.onclick=()=>{ST.done[x.id]=true;ST.sel="t1";save();render();window.scrollTo(0,0)};
+ const g=$("#go1");if(g)g.onclick=()=>{ST.sel="t1";save();render()}}
 function render(){inbox();
  if(ST.sel==="end"&&allDone())return renderEnd();
  const x=TASKS.find(z=>z.id===ST.sel)||TASKS[0];const done=!!ST.done[x.id];
- let h=`<div class="card"><div class="hd">${esc(p(x.from))} · ${x.time}</div><div class="body">${esc(p(x.body))}</div></div>`;
- if(x.doc)h+=docHtml(x.doc);
- if(x.intro){h+=done?`<div class="card">${t("sent")}</div>`:`<button class="btn" id="st">${t("start")}</button>`;$("#content").innerHTML=h;const b=$("#st");if(b)b.onclick=()=>complete(x);return}
- h+=x.parts.map((pt,i)=>partHtml(x,pt,i,done)).join("");
+ if(x.intro)return renderIntro(x,done);
+ const n=x.parts.length;let h=caseFile(x);
+ if(done){
+  h+=`<div class="section-title">${t("taskRes")} · <b>${taskPts(x)}/${wTotal(x)}</b> ${t("pts")}</div>`+x.parts.map((pt,i)=>partHtml(x,pt,i,true)).join("");
+  const nx=TASKS[order.indexOf(x.id)+1];
+  h+=`<button class="btn" id="nx">${nx?t("nextTask")+" ←":t("finishDay")}</button>`;
+  $("#content").innerHTML=h;$("#nx").onclick=()=>{ST.sel=nx?nx.id:"end";save();render();window.scrollTo(0,0)};return}
+ const i=Math.min(ST.step[x.id]||0,n-1),pt=x.parts[i];
+ h+=`<div class="stepbar" style="margin:14px 0 10px"><span class="count">${t("step")} ${i+1} ${t("of")} ${n}</span>${x.parts.map((_,j)=>`<span class="chip ${j<i?"done":(j===i?"cur":"")}">${j+1}</span>`).join("")}</div>`+partHtml(x,pt,i,false);
  if(x.live)h+=`<div class="live" id="live">${t("live")}: ${liveVal(x)}%</div>`;
- h+=done?`<div class="card">${t("sent")} · <b>${taskPts(x)}/${wTotal(x)}</b> ${t("pts")}</div>`:`<button class="btn" id="sub" disabled>${t("submit")}</button>`;
- $("#content").innerHTML=h;if(done)return;
- const ok=()=>x.parts.every((pt,i)=>{const a=(ST.ans[x.id]||[])[i];return pt.k==="multi"?(a&&a.length):a!=null});
- const upd=()=>{$("#sub").disabled=!ok();const l=$("#live");if(l)l.textContent=`${t("live")}: ${liveVal(x)}%`};
- document.querySelectorAll(".part").forEach(el=>{const i=+el.dataset.i,pt=x.parts[i];el.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{
-  const arr=ST.ans[x.id]=ST.ans[x.id]||[];
-  if(pt.k==="multi"){arr[i]=[...el.querySelectorAll("input:checked")].map(c=>c.value)}else arr[i]=inp.value;save();upd()})});
- upd();$("#sub").onclick=()=>complete(x);}
-function complete(x){ST.done[x.id]=true;save();const nxt=TASKS[order.indexOf(x.id)+1];
- if(nxt){ST.sel=nxt.id;toast(t("newMail")+" · "+nxt.time)}else{ST.sel="end";toast(t("newMail")+" · 16:55")}
- save();render();window.scrollTo(0,0)}
-function toast(m){const e=$("#toast");e.textContent=m;e.style.display="block";setTimeout(()=>e.style.display="none",2500)}
+ h+=`<div class="toolbar" style="display:flex;gap:10px;margin-top:14px">${i>0?`<button class="btn ghost" id="bk">${t("back")}</button>`:""}<button class="btn" id="nx" disabled>${i<n-1?t("next"):t("submit")}</button></div>`;
+ $("#content").innerHTML=h;
+ const ans=()=>{const a=(ST.ans[x.id]||[])[i];return pt.k==="multi"?!!(a&&a.length):a!=null};
+ const upd=()=>{$("#nx").disabled=!ans();const l=$("#live");if(l)l.textContent=`${t("live")}: ${liveVal(x)}%`};
+ const el=document.querySelector(".part");
+ el.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{const arr=ST.ans[x.id]=ST.ans[x.id]||[];
+  if(pt.k==="multi")arr[i]=[...el.querySelectorAll("input:checked")].map(c=>c.value);else arr[i]=inp.value;save();upd()});
+ const bk=$("#bk");if(bk)bk.onclick=()=>{ST.step[x.id]=i-1;save();render()};
+ $("#nx").onclick=()=>{if(i<n-1){ST.step[x.id]=i+1;save();render()}else{ST.done[x.id]=true;save();render();window.scrollTo(0,0)}};
+ upd();}
+function toast(m){}
 function report(){const s=score();const L=[`# ${LANG==="ar"?"تقرير اليوم":"Daily report"} · GRC Workday`,"",`- ${LANG==="ar"?"الدرجة":"Score"}: ${s}/100 (${band(UI.ranks,s)})`,""];
  TASKS.filter(x=>x.parts).forEach(x=>{L.push(`## ${x.time} · ${p(x.subj)}`,"",`${LANG==="ar"?"من":"From"}: ${p(x.from)}`,"");
   x.parts.forEach((pt,i)=>{const a=(ST.ans[x.id]||[])[i];const ch=(pt.k==="multi"?(a||[]):[a]).filter(v=>v!=null).map(v=>p(pt.o[+v].t));L.push(`- ${p(pt.q)}: ${ch.join("، ")||"-"}`.replace("، ",LANG==="ar"?"، ":", "))});
@@ -349,7 +380,7 @@ function renderEnd(){const s=score();
  $("#content").innerHTML=`<div class="card" style="text-align:center"><div class="hd">${esc(t("sara"))} · 16:55</div><div>${esc(t("final"))}</div><div class="big">${s}</div><div style="font-size:20px">${esc(band(UI.ranks,s))}</div><p class="body">${esc(band(UI.fb,s))}</p>
  <div class="row" style="justify-content:center"><button class="btn" id="dl">${t("dl")}</button><button class="btn ghost" id="rs">${t("again")}</button></div></div>`;
  $("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([report()],{type:"text/markdown"}));a.download="daily-report.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
- $("#rs").onclick=()=>{ST={done:{},ans:{},sel:"t0",pts:{}};save();render()}}
+ $("#rs").onclick=()=>{ST={done:{},ans:{},sel:"t0",pts:{},step:{}};save();render()}}
 function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr"}
 $("#home").onclick=()=>{ST.sel="t0";save();render()};$("#brand").onclick=()=>{ST.sel="t0";save();render()};
 $("#lang").onclick=()=>{LANG=LANG==="ar"?"en":"ar";try{localStorage.setItem("wd-lang",LANG)}catch(e){}applyLang();render()};
