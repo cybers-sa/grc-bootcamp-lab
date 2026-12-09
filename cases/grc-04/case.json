@@ -1,5 +1,6 @@
 {
   "id": "grc-04",
+  "new": true,
   "title": {
     "ar": "سجل مخاطر شركة تقنية مالية",
     "en": "Risk Register for a Fintech Company"
@@ -8,14 +9,14 @@
     "ar": "متوسط",
     "en": "Intermediate"
   },
-  "minutes": 35,
+  "minutes": 45,
   "ticket": {
-    "ar": "طلب الرئيس التنفيذي من أخصائي GRC في PayNest بناء سجل المخاطر الأول للشركة على منصة CISO Assistant قبل اجتماع مجلس الإدارة، وتحديد أخطر ثلاثة مخاطر وخطة معالجتها.",
-    "en": "The CEO asked the GRC specialist at PayNest to build the company's first risk register on CISO Assistant before the board meeting, name the top three risks and plan their treatment."
+    "ar": "طلب الرئيس التنفيذي من أخصائي GRC في PayNest بناء سجل المخاطر الأول للشركة على CISO Assistant قبل اجتماع مجلس الإدارة. لا يوجد سجل سابق: المتاح ملاحظات ميدانية فقط. استنتج السيناريوهات وقيّمها بالمعايير وحدد أخطر ثلاثة مخاطر.",
+    "en": "The CEO asked the GRC specialist at PayNest to build the company's first risk register on CISO Assistant before the board meeting. There is no earlier register, only field observations. Derive the scenarios, rate them with the criteria and identify the top three risks."
   },
   "intro": {
-    "ar": "المقياس 5×5: درجة الخطر = الاحتمالية × الأثر. المستويات: من 1 إلى 4 منخفض (Low)، من 5 إلى 9 متوسط (Medium)، من 10 إلى 16 عالٍ (High)، من 17 إلى 25 حرج (Critical). المرجع: ضوابط الأمن السيبراني الأساسية ECC-2:2024.",
-    "en": "5×5 scale: risk score = likelihood × impact. Levels: 1 to 4 Low, 5 to 9 Medium, 10 to 16 High, 17 to 25 Critical. Reference: Essential Cybersecurity Controls ECC-2:2024."
+    "ar": "درجة الخطر = الاحتمالية × الأثر على مقياس 5×5. المستويات: من 1 إلى 4 Low، من 5 إلى 9 Medium، من 10 إلى 16 High، من 17 إلى 25 Critical. المرجع: ECC-2:2024.",
+    "en": "Risk score = likelihood × impact on a 5×5 scale. Levels: 1 to 4 Low, 5 to 9 Medium, 10 to 16 High, 17 to 25 Critical. Reference: ECC-2:2024."
   },
   "tables": [
     {
@@ -102,7 +103,7 @@
         "ar": [
           "الرقم",
           "الأصل",
-          "النوع",
+          "الفئة",
           "المالك",
           "السرية",
           "السلامة",
@@ -111,7 +112,7 @@
         "en": [
           "ID",
           "Asset",
-          "Type",
+          "Class",
           "Owner",
           "Confidentiality",
           "Integrity",
@@ -125,10 +126,7 @@
             "ar": "قاعدة بيانات العملاء",
             "en": "Customer database"
           },
-          {
-            "ar": "بيانات",
-            "en": "Data"
-          },
+          "Data",
           "CTO",
           "High",
           "High",
@@ -140,10 +138,7 @@
             "ar": "واجهة الدفع وبوابة الويب",
             "en": "Payment API and web portal"
           },
-          {
-            "ar": "تطبيق",
-            "en": "Application"
-          },
+          "Application",
           "CTO",
           "High",
           "High",
@@ -155,10 +150,7 @@
             "ar": "نظام الرواتب",
             "en": "Payroll system"
           },
-          {
-            "ar": "تطبيق",
-            "en": "Application"
-          },
+          "Application",
           {
             "ar": "المالية",
             "en": "Finance"
@@ -173,10 +165,7 @@
             "ar": "البريد المؤسسي",
             "en": "Corporate email"
           },
-          {
-            "ar": "خدمة",
-            "en": "Service"
-          },
+          "Service",
           "IT",
           "Medium",
           "Medium",
@@ -188,10 +177,7 @@
             "ar": "الموقع التسويقي العام",
             "en": "Public marketing website"
           },
-          {
-            "ar": "تطبيق",
-            "en": "Application"
-          },
+          "Application",
           {
             "ar": "التسويق",
             "en": "Marketing"
@@ -206,10 +192,7 @@
             "ar": "حواسب المطورين (20)",
             "en": "Developer laptops (20)"
           },
-          {
-            "ar": "جهاز",
-            "en": "Endpoint"
-          },
+          "Endpoint",
           "IT",
           "Medium",
           "Medium",
@@ -221,10 +204,7 @@
             "ar": "النسخ الاحتياطية السحابية",
             "en": "Cloud backups"
           },
-          {
-            "ar": "بيانات",
-            "en": "Data"
-          },
+          "Data",
           "IT",
           "High",
           "Medium",
@@ -234,8 +214,8 @@
     },
     {
       "title": {
-        "ar": "الحوادث والملاحظات",
-        "en": "Incidents and observations"
+        "ar": "الملاحظات الميدانية",
+        "en": "Field observations"
       },
       "cols": {
         "ar": [
@@ -251,168 +231,270 @@
         [
           "O1",
           {
-            "ar": "موظف ضغط رابط تصيد الشهر الماضي وأدخل بيانات دخوله",
-            "en": "An employee clicked a phishing link last month and entered credentials"
+            "ar": "موظف ضغط رابط تصيد الشهر الماضي وأدخل بيانات دخوله، وأُعيد تعيين كلمة مروره في اليوم نفسه.",
+            "en": "An employee clicked a phishing link last month and entered credentials; the password was reset the same day."
           }
         ],
         [
           "O2",
           {
-            "ar": "لا توجد نسخة احتياطية خارج الموقع، والنسخ في نفس حساب السحابة للإنتاج",
-            "en": "No off-site backup; backups sit in the same cloud account as production"
+            "ar": "لا توجد نسخة احتياطية خارج الموقع. النسخ في نفس حساب السحابة للإنتاج، وبيانات الدخول نفسها تستطيع حذفها.",
+            "en": "There is no off-site backup. Backups sit in the same cloud account as production, and the same credentials can delete them."
           }
         ],
         [
           "O3",
           {
-            "ar": "3 من 5 حسابات مسؤول السحابة بلا مصادقة متعددة العوامل",
-            "en": "3 of 5 cloud administrator accounts have no multi-factor authentication"
+            "ar": "3 من 5 حسابات مسؤول السحابة بلا مصادقة متعددة العوامل. لوحة الإدارة لا تُفتح إلا عبر VPN الشركة.",
+            "en": "3 of 5 cloud administrator accounts have no multi-factor authentication. The admin console opens only through the company VPN."
           }
         ],
         [
           "O4",
           {
-            "ar": "مزوّد بوابة الدفع لا يملك تقرير تدقيق مستقل",
-            "en": "The payment gateway vendor has no independent audit report"
+            "ar": "مزوّد بوابة الدفع لا يملك تقرير تدقيق مستقل. العقد يتضمن اتفاقية توافر مع تعويضات عن الانقطاع.",
+            "en": "The payment gateway vendor has no independent audit report. The contract includes an uptime SLA with service credits."
           }
         ],
         [
           "O5",
           {
-            "ar": "مكتبة قديمة بثغرة معروفة في بوابة الويب لم تُحدَّث منذ 60 يومًا",
-            "en": "An outdated library with a known flaw in the web portal, unpatched for 60 days"
+            "ar": "مكتبة في بوابة الويب بثغرة معروفة لها استغلال علني، لم تُحدَّث منذ 60 يومًا. البوابة على الإنترنت بلا جدار حماية للتطبيقات.",
+            "en": "A library in the web portal has a known flaw with a public exploit and has been unpatched for 60 days. The portal is internet-facing with no web application firewall."
           }
         ],
         [
           "O6",
           {
-            "ar": "لا يوجد تدريب توعية أمنية هذا العام",
-            "en": "No security awareness training this year"
+            "ar": "لا يوجد تدريب توعية أمنية هذا العام.",
+            "en": "No security awareness training this year."
           }
         ],
         [
           "O7",
           {
-            "ar": "12 من 20 حاسب مطور بلا تشفير للقرص",
-            "en": "12 of 20 developer laptops have no disk encryption"
+            "ar": "12 من 20 حاسب مطور بلا تشفير للقرص. الحواسب تبقى غالبًا في المكتب أو في بيوت الموظفين، وفيها شفرة المصدر.",
+            "en": "12 of 20 developer laptops have no disk encryption. Laptops mostly stay in the office or at employees' homes and hold source code."
           }
         ],
         [
           "O8",
           {
-            "ar": "فريق المالية يستخدم حسابًا واحدًا مشتركًا لنظام الرواتب",
-            "en": "The finance team uses one shared account for the payroll system"
+            "ar": "فريق المالية يستخدم حسابًا واحدًا مشتركًا لنظام الرواتب، ولا يُفتح النظام إلا من شبكة مكتب المالية.",
+            "en": "The finance team uses one shared payroll account, and the system opens only from the finance office network."
           }
         ]
       ]
     },
     {
       "title": {
-        "ar": "نتائج ورشة المخاطر",
-        "en": "Risk workshop results"
+        "ar": "تقديرات الخسارة للحدث الواحد",
+        "en": "Estimated loss per event"
       },
       "cols": {
         "ar": [
-          "الرقم",
-          "السيناريو",
-          "الأصل",
-          "الملاحظة",
-          "الاحتمالية",
-          "الأثر"
+          "الحدث",
+          "الخسارة المقدرة"
         ],
         "en": [
-          "ID",
-          "Scenario",
-          "Asset",
-          "Observation",
-          "Likelihood",
-          "Impact"
+          "Event",
+          "Estimated loss"
         ]
       },
       "rows": [
         [
-          "R1",
           {
-            "ar": "برنامج فدية يشفّر قاعدة العملاء والنسخ الاحتياطية",
-            "en": "Ransomware encrypts the customer database and backups"
+            "ar": "فقد أو تسرب قاعدة بيانات العملاء",
+            "en": "Customer database lost or leaked"
           },
-          "A1, A7",
-          "O2",
-          "4",
-          "5"
+          "$750,000"
         ],
         [
-          "R2",
           {
-            "ar": "الاستيلاء على حساب مسؤول السحابة",
-            "en": "Takeover of a cloud administrator account"
+            "ar": "اختراق البوابة وتعديل المدفوعات مع توقف يومين",
+            "en": "Portal compromised, payments tampered, two days offline"
           },
-          "A1, A2",
-          "O3",
-          "3",
-          "5"
+          "$240,000"
         ],
         [
-          "R3",
           {
-            "ar": "تصيد ينتج عنه سرقة بيانات دخول",
-            "en": "Phishing leading to credential theft"
+            "ar": "توقف بوابة الدفع الخارجية ثلاثة أيام",
+            "en": "Third-party gateway down for three days"
           },
-          "A4",
-          "O1, O6",
-          "4",
-          "3"
+          "$180,000"
         ],
         [
-          "R4",
           {
-            "ar": "استغلال المكتبة القديمة في بوابة الويب",
-            "en": "Exploitation of the outdated library in the web portal"
+            "ar": "احتيال في دورة رواتب واحدة",
+            "en": "Fraud in one payroll cycle"
           },
-          "A2",
-          "O5",
-          "4",
-          "4"
+          "$90,000"
         ],
         [
-          "R5",
           {
-            "ar": "إساءة استخدام حساب الرواتب المشترك",
-            "en": "Misuse of the shared payroll account"
+            "ar": "اختراق صندوق بريد وطلب دفع احتيالي",
+            "en": "Mailbox takeover and a fraudulent payment request"
           },
-          "A3",
-          "O8",
-          "3",
-          "3"
+          "$15,000"
         ],
         [
-          "R6",
           {
-            "ar": "فقدان حاسب مطور غير مشفّر",
-            "en": "Loss of an unencrypted developer laptop"
+            "ar": "فقد حاسب مطور فيه شفرة المصدر",
+            "en": "Loss of a developer laptop holding source code"
           },
-          "A6",
-          "O7",
+          "$60,000"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "ar": "مقياس الاحتمالية",
+        "en": "Likelihood scale"
+      },
+      "cols": {
+        "ar": [
+          "الدرجة",
+          "المعيار"
+        ],
+        "en": [
+          "Score",
+          "Criterion"
+        ]
+      },
+      "rows": [
+        [
+          "1",
+          {
+            "ar": "نادر: لا توجد نقطة ضعف معروفة",
+            "en": "Rare: no known weakness"
+          }
+        ],
+        [
           "2",
-          "4"
+          {
+            "ar": "غير محتمل: نقطة الضعف تحتاج وصولًا من داخل المنظمة أو وصولًا مادّيًا",
+            "en": "Unlikely: the weakness needs insider or physical access"
+          }
         ],
         [
-          "R7",
+          "3",
           {
-            "ar": "اختراق أو انقطاع لدى مزوّد بوابة الدفع",
-            "en": "Breach or outage at the payment gateway vendor"
-          },
-          "A2",
-          "O4",
+            "ar": "ممكن: نقطة الضعف موجودة وهناك ضابط تعويضي يعمل جزئيًا",
+            "en": "Possible: the weakness exists and a compensating control partly works"
+          }
+        ],
+        [
+          "4",
+          {
+            "ar": "محتمل: نقطة الضعف موجودة بلا ضابط تعويضي فعّال، ويصل إليها المهاجم من الإنترنت أو البريد",
+            "en": "Likely: the weakness exists with no effective compensating control and an attacker can reach it from the internet or email"
+          }
+        ],
+        [
+          "5",
+          {
+            "ar": "شبه مؤكد: استُغلت نقطة الضعف فعلًا وما زالت مفتوحة",
+            "en": "Almost certain: the weakness was already exploited and is still open"
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "ar": "مقياس الأثر",
+        "en": "Impact scale"
+      },
+      "cols": {
+        "ar": [
+          "الدرجة",
+          "الخسارة للحدث الواحد"
+        ],
+        "en": [
+          "Score",
+          "Loss per event"
+        ]
+      },
+      "rows": [
+        [
+          "1",
+          {
+            "ar": "أقل من $5,000",
+            "en": "Under $5,000"
+          }
+        ],
+        [
           "2",
-          "5"
+          "$5,000 – $24,999"
+        ],
+        [
+          "3",
+          "$25,000 – $99,999"
+        ],
+        [
+          "4",
+          "$100,000 – $499,999"
+        ],
+        [
+          "5",
+          {
+            "ar": "$500,000 فأكثر",
+            "en": "$500,000 or more"
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "ar": "أثر الضوابط على الخطر المتبقي",
+        "en": "Control effect on residual risk"
+      },
+      "cols": {
+        "ar": [
+          "نوع الضابط",
+          "التأثير"
+        ],
+        "en": [
+          "Control type",
+          "Effect"
+        ]
+      },
+      "rows": [
+        [
+          {
+            "ar": "وقائي مطبق بالكامل",
+            "en": "Preventive, fully implemented"
+          },
+          {
+            "ar": "الاحتمالية ناقص 2 (حد أدنى 1)",
+            "en": "Likelihood minus 2 (minimum 1)"
+          }
+        ],
+        [
+          {
+            "ar": "وقائي مطبق جزئيًا",
+            "en": "Preventive, partly implemented"
+          },
+          {
+            "ar": "الاحتمالية ناقص 1 (حد أدنى 1)",
+            "en": "Likelihood minus 1 (minimum 1)"
+          }
+        ],
+        [
+          {
+            "ar": "استعادة أو استمرارية (نسخ معزولة، بديل احتياطي)",
+            "en": "Recovery or continuity (isolated backups, fallback)"
+          },
+          {
+            "ar": "الأثر ناقص 2 (حد أدنى 1)",
+            "en": "Impact minus 2 (minimum 1)"
+          }
         ]
       ]
     },
     {
       "title": {
         "ar": "مراجع ECC-2:2024",
-        "en": "ECC-2:2024 reference"
+        "en": "ECC-2:2024 references"
       },
       "cols": {
         "ar": [
@@ -430,20 +512,44 @@
           "Cybersecurity Risk Management"
         ],
         [
+          "1-9",
+          "Cybersecurity in Human Resources"
+        ],
+        [
           "1-10",
           "Cybersecurity Awareness and Training Program"
+        ],
+        [
+          "2-1",
+          "Asset Management"
         ],
         [
           "2-2",
           "Identity and Access Management"
         ],
         [
+          "2-3",
+          "Information System and Processing Facilities Protection"
+        ],
+        [
           "2-4",
           "Email Protection"
         ],
         [
+          "2-5",
+          "Networks Security Management"
+        ],
+        [
           "2-6",
           "Mobile Devices Security"
+        ],
+        [
+          "2-7",
+          "Data and Information Protection"
+        ],
+        [
+          "2-8",
+          "Cryptography"
         ],
         [
           "2-9",
@@ -454,217 +560,153 @@
           "Vulnerability Management"
         ],
         [
+          "2-11",
+          "Penetration Testing"
+        ],
+        [
+          "2-12",
+          "Cybersecurity Event Logs and Monitoring Management"
+        ],
+        [
+          "2-13",
+          "Cybersecurity Incident and Threat Management"
+        ],
+        [
+          "2-14",
+          "Physical Security"
+        ],
+        [
+          "2-15",
+          "Web Application Security"
+        ],
+        [
+          "3-1",
+          "Cybersecurity Resilience Aspects of Business Continuity Management"
+        ],
+        [
           "4-1",
           "Third-Party Cybersecurity"
-        ]
-      ]
-    },
-    {
-      "title": {
-        "ar": "خطة المعالجة المقترحة",
-        "en": "Proposed treatment plan"
-      },
-      "cols": {
-        "ar": [
-          "الخطر",
-          "الضابط المخطط",
-          "المرجع",
-          "الاحتمالية بعد المعالجة",
-          "الأثر بعد المعالجة"
-        ],
-        "en": [
-          "Risk",
-          "Planned control",
-          "Ref",
-          "Likelihood after",
-          "Impact after"
-        ]
-      },
-      "rows": [
-        [
-          "R1",
-          {
-            "ar": "نسخ احتياطية معزولة غير قابلة للتعديل مع اختبار استعادة",
-            "en": "Isolated immutable backups with restore testing"
-          },
-          "2-9",
-          "2",
-          "5"
         ],
         [
-          "R2",
-          {
-            "ar": "مصادقة متعددة العوامل لكل حسابات المسؤول",
-            "en": "Multi-factor authentication on every administrator account"
-          },
-          "2-2",
-          "1",
-          "5"
-        ],
-        [
-          "R3",
-          {
-            "ar": "ترشيح التصيد وتدريب التوعية",
-            "en": "Phishing filtering and awareness training"
-          },
-          "2-4, 1-10",
-          "2",
-          "3"
-        ],
-        [
-          "R4",
-          {
-            "ar": "تحديث المكتبة وسياسة زمنية للتحديثات",
-            "en": "Update the library and set a patch timeline"
-          },
-          "2-10",
-          "1",
-          "4"
-        ],
-        [
-          "R5",
-          {
-            "ar": "حسابات فردية مع سجل للوصول",
-            "en": "Individual accounts with an access log"
-          },
-          "2-2",
-          "1",
-          "3"
-        ],
-        [
-          "R6",
-          {
-            "ar": "تشفير كامل للقرص على الحواسب",
-            "en": "Full disk encryption on laptops"
-          },
-          "2-6",
-          "2",
-          "2"
-        ],
-        [
-          "R7",
-          {
-            "ar": "بنود أمنية في العقد وطلب تقرير تدقيق وبوابة بديلة",
-            "en": "Security clauses in the contract, an audit report request and a fallback gateway"
-          },
-          "4-1",
-          "2",
-          "3"
+          "4-2",
+          "Cloud Computing and Hosting Cybersecurity"
         ]
       ]
     }
   ],
   "tasks": [
     {
-      "ar": "أنشئ في المنصة مجالًا (Domain) باسم PayNest.",
-      "en": "Create a domain named PayNest on the platform."
+      "ar": "أنشئ مجالًا (Domain) باسم PayNest، ثم من Assets management ← Assets أضف الأصول A1 إلى A7 من جدول الأصول فقط: ID والاسم والفئة (Class) والنوع Supporting ومستويات السرية والسلامة والتوافر في Security targets.",
+      "en": "Create a domain named PayNest, then under Assets management ← Assets add assets A1 to A7 from the Assets table only: ID, name, Class, type Supporting and the confidentiality, integrity and availability levels under Security targets."
     },
     {
-      "ar": "أضف الأصول A1 إلى A7 في الأصول (Assets).",
-      "en": "Add assets A1 to A7 under Assets."
+      "ar": "أنشئ تقييم مخاطر داخل المجال واختر مصفوفة 5×5.",
+      "en": "Create a risk assessment in the domain and choose a 5×5 matrix."
     },
     {
-      "ar": "أنشئ تقييم مخاطر (Risk assessment) داخل المجال واختر مصفوفة 5×5.",
-      "en": "Create a risk assessment inside the domain and choose a 5×5 matrix."
+      "ar": "حوّل كل ملاحظة إلى سيناريو خطر بصياغة من عندك: من المهاجم، وماذا يستغل، وماذا يخسر الأصل. اربط كل سيناريو بأصوله وبتهديد.",
+      "en": "Turn each observation into a risk scenario in your own words: who attacks, what is exploited and what the asset loses. Link each scenario to its assets and a threat."
     },
     {
-      "ar": "أضف سيناريوهات المخاطر R1 إلى R7 واربط كل سيناريو بأصوله وتهديده.",
-      "en": "Add risk scenarios R1 to R7 and link each to its assets and threat."
+      "ar": "قيّم الاحتمالية والأثر لكل سيناريو بالمعايير فقط، واكتب في وصف السيناريو المعيار الذي اعتمدت عليه.",
+      "en": "Rate likelihood and impact for each scenario using the criteria only, and write the criterion you relied on in the scenario description."
     },
     {
-      "ar": "أدخل الاحتمالية والأثر لكل سيناريو من جدول الورشة (التقييم الحالي).",
-      "en": "Enter likelihood and impact for each scenario from the workshop table (current assessment)."
+      "ar": "اختر لكل خطر ضابطًا يعالج سببه، وحدد مرجع ECC المناسب من القائمة، وأضفه ضابطًا مطبقًا.",
+      "en": "For each risk choose a control that addresses its cause, pick the matching ECC reference from the list and add it as an applied control."
     },
     {
-      "ar": "أضف الضوابط المطبقة (Applied controls) من خطة المعالجة واربطها بالسيناريوهات ومراجع ECC.",
-      "en": "Add the applied controls from the treatment plan and link them to the scenarios and ECC references."
+      "ar": "أدخل التقييم المتبقي بحسب جدول أثر الضوابط.",
+      "en": "Enter the residual assessment using the control effect table."
     },
     {
-      "ar": "أدخل التقييم المتبقي (Residual) لكل سيناريو وراجع سجل المخاطر في التقييم.",
-      "en": "Enter the residual assessment for each scenario and review the risk register in the assessment."
+      "ar": "راجع السجل وتأكد أن ترتيب أخطر ثلاثة مخاطر ثابت، ثم أجب عن الأسئلة.",
+      "en": "Review the register, confirm the top three risks, then answer the questions."
     }
   ],
   "questions": [
     {
       "q": {
-        "ar": "كم أصلًا قيمة السرية (Confidentiality) فيه High؟",
-        "en": "How many assets have Confidentiality High?"
+        "ar": "قيّم سيناريو الفدية على قاعدة العملاء والنسخ الاحتياطية (من O2): ما الاحتمالية وما الأثر؟",
+        "en": "Rate the ransomware scenario on the customer database and backups (from O2): what are the likelihood and impact?"
       },
       "groups": [
         {
           "label": "0",
           "any": [
-            "4",
-            "أربعة",
-            "اربعة",
-            "أربع",
-            "اربع"
+            "4"
+          ]
+        },
+        {
+          "label": "1",
+          "any": [
+            "5"
           ]
         }
       ],
       "hints": [
         {
-          "ar": "عدّ الصفوف التي عمود السرية فيها High.",
-          "en": "Count the rows where Confidentiality is High."
+          "ar": "طبّق معيار الاحتمالية على ما في O2 ثم احسب الأثر من تقدير الخسارة.",
+          "en": "Apply the likelihood criterion to O2, then take the impact from the loss estimate."
         },
         {
-          "ar": "من بينها النسخ الاحتياطية A7.",
-          "en": "Backups A7 are among them."
+          "ar": "هل يوجد ضابط تعويضي في O2؟",
+          "en": "Is there a compensating control in O2?"
         }
       ]
     },
     {
       "q": {
-        "ar": "أي أصل (رقمه) تمسّه الملاحظة O5؟",
-        "en": "Which asset (its ID) does observation O5 affect?"
+        "ar": "ما احتمالية سيناريو الاستيلاء على حساب مسؤول السحابة (O3)؟",
+        "en": "What is the likelihood of the cloud administrator takeover scenario (O3)?"
       },
       "groups": [
         {
           "label": "0",
           "any": [
-            "a2"
+            "3"
           ]
         }
       ],
       "hints": [
         {
-          "ar": "المكتبة القديمة في بوابة الويب.",
-          "en": "The outdated library is in the web portal."
+          "ar": "اقرأ كامل الملاحظة O3.",
+          "en": "Read the whole of O3."
         },
         {
-          "ar": "البوابة مع واجهة الدفع أصل واحد.",
-          "en": "The portal and the payment API are one asset."
+          "ar": "هل في O3 ما يقلل وصول المهاجم؟",
+          "en": "Does O3 contain anything that limits attacker access?"
         }
       ]
     },
     {
       "q": {
-        "ar": "كم درجة الخطر R1؟",
-        "en": "What is the score of risk R1?"
+        "ar": "كم درجة الخطر لاستغلال ثغرة مكتبة البوابة (O5)؟",
+        "en": "What is the risk score for exploiting the portal library flaw (O5)?"
       },
       "groups": [
         {
           "label": "0",
           "any": [
-            "20"
+            "16"
           ]
         }
       ],
       "hints": [
         {
-          "ar": "اضرب الاحتمالية في الأثر من جدول الورشة.",
-          "en": "Multiply likelihood by impact from the workshop table."
+          "ar": "قيّم الاحتمالية بحسب وصول المهاجم من الإنترنت وغياب الحماية.",
+          "en": "Rate likelihood by internet reachability and the lack of protection."
         },
         {
-          "ar": "الناتج أكبر من 15.",
-          "en": "The result is above 15."
+          "ar": "خذ الأثر من حدث اختراق البوابة في جدول الخسائر.",
+          "en": "Take the impact from the portal compromise event in the loss table."
         }
       ]
     },
     {
       "q": {
-        "ar": "ما مستوى الخطر R4؟ (Low أو Medium أو High أو Critical)",
-        "en": "What is the level of risk R4? (Low, Medium, High or Critical)"
+        "ar": "ما مستوى خطر التصيد الذي سرق بيانات دخول موظف (O1 مع O6)؟",
+        "en": "What is the level of the phishing credential theft risk (O1 with O6)?"
       },
       "groups": [
         {
@@ -679,19 +721,68 @@
       ],
       "hints": [
         {
-          "ar": "احسب الدرجة أولًا: 4 × 4.",
-          "en": "Work out the score first: 4 × 4."
+          "ar": "هل استُغلت نقطة الضعف وما زالت مفتوحة؟",
+          "en": "Was the weakness exploited and is it still open?"
         },
         {
-          "ar": "قارن الدرجة بحدود المستويات في المقدمة.",
-          "en": "Compare the score with the level bands in the intro."
+          "ar": "الأثر من حدث اختراق صندوق البريد.",
+          "en": "Take the impact from the mailbox takeover event."
         }
       ]
     },
     {
       "q": {
-        "ar": "كم خطرًا مستواه High أو Critical؟",
-        "en": "How many risks are High or Critical?"
+        "ar": "كم درجة خطر اختراق أو انقطاع مزوّد بوابة الدفع (O4)؟",
+        "en": "What is the score for a breach or outage at the payment gateway vendor (O4)?"
+      },
+      "groups": [
+        {
+          "label": "0",
+          "any": [
+            "12"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "الاتفاقية في O4 ضابط تعويضي جزئي.",
+          "en": "The SLA in O4 is a partial compensating control."
+        },
+        {
+          "ar": "حدث توقف البوابة ثلاثة أيام في جدول الخسائر.",
+          "en": "See the three-day gateway outage in the loss table."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "ما مستوى خطر حاسب المطور غير المشفّر (O7)؟ (Low أو Medium أو High أو Critical)",
+        "en": "What is the level of the unencrypted developer laptop risk (O7)? (Low, Medium, High or Critical)"
+      },
+      "groups": [
+        {
+          "label": "0",
+          "any": [
+            "medium",
+            "متوسط"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "الاستغلال يحتاج وصولًا مادّيًا.",
+          "en": "Exploiting it needs physical access."
+        },
+        {
+          "ar": "الأثر من حدث فقد حاسب المطور.",
+          "en": "Take the impact from the laptop loss event."
+        }
+      ]
+    },
+    {
+      "q": {
+        "ar": "كم خطرًا مستواه High أو Critical في السجل؟",
+        "en": "How many risks in your register are High or Critical?"
       },
       "groups": [
         {
@@ -705,55 +796,55 @@
       ],
       "hints": [
         {
-          "ar": "احسب درجة كل خطر من R1 إلى R7.",
-          "en": "Score every risk from R1 to R7."
+          "ar": "قيّم كل خطر من O1 إلى O8 بالمعايير.",
+          "en": "Score every risk from O1 to O8 using the criteria."
         },
         {
-          "ar": "اثنان فقط منخفضان إلى متوسطان: R5 وR6.",
-          "en": "Only two are not High or above: R5 and R6."
+          "ar": "خطر الرواتب وخطر الحاسب ليسا منها.",
+          "en": "The payroll risk and the laptop risk are not among them."
         }
       ]
     },
     {
       "q": {
-        "ar": "اذكر أخطر ثلاثة مخاطر (أرقامها).",
-        "en": "Name the top three risks (their IDs)."
+        "ar": "اذكر أخطر ثلاثة مخاطر باسم الملاحظة المصدر (مثل O2).",
+        "en": "Name the top three risks by their source observation (for example O2)."
       },
       "groups": [
         {
           "label": "0",
           "any": [
-            "r1"
+            "o2"
           ]
         },
         {
           "label": "1",
           "any": [
-            "r4"
+            "o5"
           ]
         },
         {
           "label": "2",
           "any": [
-            "r2"
+            "o3"
           ]
         }
       ],
       "hints": [
         {
-          "ar": "رتّب الدرجات من الأعلى.",
-          "en": "Sort the scores from the highest."
+          "ar": "رتّب درجات السجل من الأعلى.",
+          "en": "Sort the register scores from the highest."
         },
         {
-          "ar": "R1 هو الأعلى بينها.",
-          "en": "R1 is the highest among them."
+          "ar": "الثلاثة كلها فوق 14.",
+          "en": "All three are above 14."
         }
       ]
     },
     {
       "q": {
-        "ar": "أي مرجع ECC يعالج R1 (النسخ الاحتياطي)؟",
-        "en": "Which ECC reference addresses R1 (backups)?"
+        "ar": "أي مرجع ECC يعالج غياب نسخ احتياطية معزولة مع اختبار استعادة؟",
+        "en": "Which ECC reference covers the lack of isolated backups with restore testing?"
       },
       "groups": [
         {
@@ -765,8 +856,8 @@
       ],
       "hints": [
         {
-          "ar": "ابحث في جدول المراجع عن Backup.",
-          "en": "Look for Backup in the reference table."
+          "ar": "ابحث عن Backup في قائمة المراجع.",
+          "en": "Look for Backup in the reference list."
         },
         {
           "ar": "المرجع من المجال 2.",
@@ -776,56 +867,32 @@
     },
     {
       "q": {
-        "ar": "أي مرجع ECC يعالج R4 (المكتبة غير المحدثة)؟",
-        "en": "Which ECC reference addresses R4 (the unpatched library)?"
+        "ar": "أي مرجع ECC يعالج غياب التدريب على التوعية الأمنية؟",
+        "en": "Which ECC reference covers the missing security awareness training?"
       },
       "groups": [
         {
           "label": "0",
           "any": [
-            "2-10"
+            "1-10"
           ]
         }
       ],
       "hints": [
         {
-          "ar": "ابحث عن Vulnerability.",
-          "en": "Look for Vulnerability."
+          "ar": "ابحث عن Awareness.",
+          "en": "Look for Awareness."
         },
         {
-          "ar": "المرجع يبدأ بـ 2-1.",
-          "en": "The reference starts with 2-1."
+          "ar": "المرجع من المجال 1.",
+          "en": "The reference is in domain 1."
         }
       ]
     },
     {
       "q": {
-        "ar": "أي مرجع ECC يعالج R2 (حسابات المسؤول)؟",
-        "en": "Which ECC reference addresses R2 (administrator accounts)?"
-      },
-      "groups": [
-        {
-          "label": "0",
-          "any": [
-            "2-2"
-          ]
-        }
-      ],
-      "hints": [
-        {
-          "ar": "ابحث عن Identity and Access.",
-          "en": "Look for Identity and Access."
-        },
-        {
-          "ar": "الحسابات والصلاحيات جزء من إدارة الهويات.",
-          "en": "Accounts and permissions belong to identity management."
-        }
-      ]
-    },
-    {
-      "q": {
-        "ar": "أي مرجع ECC يعالج R7 (مزوّد بوابة الدفع)؟",
-        "en": "Which ECC reference addresses R7 (the payment gateway vendor)?"
+        "ar": "أي مرجع ECC يعالج غياب تقرير تدقيق لمزوّد بوابة الدفع؟",
+        "en": "Which ECC reference covers the missing audit report for the payment gateway vendor?"
       },
       "groups": [
         {
@@ -848,77 +915,73 @@
     },
     {
       "q": {
-        "ar": "بعد المعالجة تصير احتمالية R1 = 2 والأثر = 5. كم الخطر المتبقي؟",
-        "en": "After treatment R1 likelihood is 2 and impact is 5. What is the residual score?"
+        "ar": "نفّذت لخطر الفدية نسخًا معزولة مع اختبار استعادة فقط. كم الخطر المتبقي؟",
+        "en": "For the ransomware risk you implement only isolated backups with restore testing. What is the residual score?"
       },
       "groups": [
         {
           "label": "0",
           "any": [
-            "10"
+            "12"
           ]
         }
       ],
       "hints": [
         {
-          "ar": "اضرب 2 في 5.",
-          "en": "Multiply 2 by 5."
+          "ar": "هذا ضابط استعادة: يؤثر على الأثر لا الاحتمالية.",
+          "en": "This is a recovery control: it changes impact, not likelihood."
         },
         {
-          "ar": "الناتج رقم من رقمين.",
-          "en": "The result has two digits."
+          "ar": "الأثر ينقص درجتين والاحتمالية كما هي.",
+          "en": "Impact drops by two; likelihood stays."
         }
       ]
     },
     {
       "q": {
-        "ar": "ما مستوى الخطر المتبقي لـ R1؟",
-        "en": "What is the level of the residual risk for R1?"
+        "ar": "أضفت ضابطًا وقائيًا مطبقًا بالكامل على خطر الفدية فوق النسخ المعزولة. كم الخطر المتبقي؟",
+        "en": "You add a fully implemented preventive control to the ransomware risk on top of the isolated backups. What is the residual score?"
       },
       "groups": [
         {
           "label": "0",
           "any": [
-            "high",
-            "عالي",
-            "عالٍ",
-            "مرتفع"
+            "6"
           ]
         }
       ],
       "hints": [
         {
-          "ar": "الدرجة 10، راجع جدول المستويات.",
-          "en": "The score is 10, check the level table."
+          "ar": "الاحتمالية تنقص درجتين.",
+          "en": "Likelihood drops by two."
         },
         {
-          "ar": "قارن الدرجة بحدود المستويات في المقدمة.",
-          "en": "Compare the score with the level bands in the intro."
+          "ar": "اضرب الاحتمالية الجديدة في الأثر بعد النسخ المعزولة.",
+          "en": "Multiply the new likelihood by the impact after isolated backups."
         }
       ]
     }
   ],
   "report": {
     "summary": {
-      "ar": "بُني سجل المخاطر الأول لشركة PayNest بسبعة مخاطر على المقياس 5×5. خمسة منها عالية أو حرجة، وأعلاها R1 (برنامج فدية على قاعدة العملاء والنسخ الاحتياطية) بدرجة 20 (Critical). أخطر ثلاثة مخاطر: R1 وR4 وR2. بعد خطة المعالجة يبقى R1 عند 10 (High) وبقية المخاطر متوسطة أو منخفضة.",
-      "en": "The first risk register for PayNest was built with seven risks on the 5×5 scale. Five are High or Critical, the highest being R1 (ransomware on the customer database and backups) at 20 (Critical). The top three risks are R1, R4 and R2. After the treatment plan R1 remains at 10 (High) and the other risks are Medium or Low."
+      "ar": "بُني سجل المخاطر الأول لشركة PayNest بسبعة مخاطر على المقياس 5×5. خمسة منها عالية أو حرجة، وأعلاها خطر الفدية على قاعدة العملاء والنسخ الاحتياطية بدرجة 20 (Critical). أخطر ثلاثة مخاطر: الفدية (O2) واستغلال مكتبة البوابة (O5) والاستيلاء على حساب مسؤول السحابة (O3). تنفيذ النسخ المعزولة وحده يُبقي خطر الفدية عند 12 (High)، وإضافة ضابط وقائي كامل تخفضه إلى 6 (Medium).",
+      "en": "The first risk register for PayNest was built with seven risks on the 5×5 scale. Five are High or Critical, the highest being ransomware on the customer database and backups at 20 (Critical). The top three risks are ransomware (O2), exploitation of the portal library (O5) and cloud administrator takeover (O3). Isolated backups alone leave the ransomware risk at 12 (High); adding a fully implemented preventive control reduces it to 6 (Medium)."
     },
     "scope": {
-      "ar": "سبعة أصول (A1 إلى A7) وثمانية ملاحظات (O1 إلى O8) وسبعة سيناريوهات (R1 إلى R7).",
-      "en": "Seven assets (A1 to A7), eight observations (O1 to O8) and seven scenarios (R1 to R7)."
+      "ar": "سبعة أصول (A1 إلى A7) وثماني ملاحظات ميدانية (O1 إلى O8) ومقياس 5×5 بمعايير مكتوبة للاحتمالية والأثر.",
+      "en": "Seven assets (A1 to A7), eight field observations (O1 to O8) and a 5×5 scale with written likelihood and impact criteria."
     },
     "findings": {
-      "ar": "R1: 20 (Critical)\nR4: 16 (High)\nR2: 15 (High)\nR3: 12 (High)\nR7: 10 (High)\nR5: 9 (Medium)\nR6: 8 (Medium)\n\nالمتبقي بعد المعالجة: R1 = 10 (High)، R2 = 5 وR3 = 6 وR7 = 6 (Medium)، R4 = 4 وR5 = 3 وR6 = 4 (Low).",
-      "en": "R1: 20 (Critical)\nR4: 16 (High)\nR2: 15 (High)\nR3: 12 (High)\nR7: 10 (High)\nR5: 9 (Medium)\nR6: 8 (Medium)\n\nResidual after treatment: R1 = 10 (High); R2 = 5, R3 = 6, R7 = 6 (Medium); R4 = 4, R5 = 3, R6 = 4 (Low)."
+      "ar": "الفدية (O2): 4 × 5 = 20 (Critical)\nمكتبة البوابة (O5): 4 × 4 = 16 (High)\nحساب مسؤول السحابة (O3): 3 × 5 = 15 (High)\nمزوّد بوابة الدفع (O4): 3 × 4 = 12 (High)\nالتصيد (O1 وO6): 5 × 2 = 10 (High)\nالرواتب (O8): 2 × 3 = 6 (Medium)\nحاسب المطور (O7): 2 × 3 = 6 (Medium)",
+      "en": "Ransomware (O2): 4 × 5 = 20 (Critical)\nPortal library (O5): 4 × 4 = 16 (High)\nCloud administrator account (O3): 3 × 5 = 15 (High)\nPayment gateway vendor (O4): 3 × 4 = 12 (High)\nPhishing (O1 and O6): 5 × 2 = 10 (High)\nPayroll (O8): 2 × 3 = 6 (Medium)\nDeveloper laptop (O7): 2 × 3 = 6 (Medium)"
     },
     "references": {
-      "ar": "الاحتمالية × الأثر (مقياس 5×5). ECC-2:2024: 1-10 و2-2 و2-4 و2-6 و2-9 و2-10 و4-1.",
-      "en": "Likelihood × impact (5×5 scale). ECC-2:2024: 1-10, 2-2, 2-4, 2-6, 2-9, 2-10, 4-1."
+      "ar": "ECC-2:2024: 1-10 و2-9 و4-1. المقياس: احتمالية × أثر (5×5) بمعايير مكتوبة.",
+      "en": "ECC-2:2024: 1-10, 2-9, 4-1. Scale: likelihood × impact (5×5) with written criteria."
     },
     "recommendations": {
-      "ar": "1) R1: نسخ احتياطية معزولة غير قابلة للتعديل مع اختبار استعادة (2-9)\n2) R4: تحديث المكتبة وتحديد مهلة للتحديثات (2-10)\n3) R2: مصادقة متعددة العوامل لكل حسابات المسؤول (2-2)\n4) R3: ترشيح التصيد وتدريب التوعية (2-4 و1-10)\n5) R7: بنود أمنية وتقرير تدقيق وبوابة بديلة (4-1)\n6) R5 وR6: حسابات فردية وتشفير القرص (2-2 و2-6)",
-      "en": "1) R1: isolated immutable backups with restore testing (2-9)\n2) R4: update the library and set a patch timeline (2-10)\n3) R2: multi-factor authentication on all administrator accounts (2-2)\n4) R3: phishing filtering and awareness training (2-4 and 1-10)\n5) R7: security clauses, an audit report and a fallback gateway (4-1)\n6) R5 and R6: individual accounts and disk encryption (2-2 and 2-6)"
+      "ar": "1) خطر الفدية: نسخ معزولة مع اختبار استعادة (2-9) وضابط وقائي كامل\n2) مكتبة البوابة: تحديث المكتبة وتحديد مهلة للتحديثات\n3) حساب مسؤول السحابة: مصادقة متعددة العوامل لكل حسابات المسؤول\n4) مزوّد بوابة الدفع: طلب تقرير تدقيق وبوابة بديلة (4-1)\n5) التصيد: تدريب التوعية (1-10)",
+      "en": "1) Ransomware: isolated backups with restore testing (2-9) and a fully implemented preventive control\n2) Portal library: update the library and set a patch timeline\n3) Cloud administrator: multi-factor authentication on every administrator account\n4) Payment gateway vendor: request an audit report and add a fallback gateway (4-1)\n5) Phishing: awareness training (1-10)"
     }
-  },
-  "new": true
+  }
 }

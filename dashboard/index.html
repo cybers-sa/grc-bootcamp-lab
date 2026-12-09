@@ -284,6 +284,7 @@ const caseStatus = c => { const p = c.progress || {}; return p.reported ? "Resol
 const statusLabel = s => s === "Progress" ? tr("sProg") : (s === "Resolved" ? tr("sDone") : tr("sNew"));
 const LEVEL_C = {"مبتدئ":"var(--low)","Beginner":"var(--low)","متوسط":"var(--medium)","Intermediate":"var(--medium)","متقدم":"var(--high)","Advanced":"var(--high)"};
 
+const minL = n => LANG === "ar" ? (n > 10 ? "دقيقة" : "دقائق") : "min";
 function stopTimer(){ if (state.timer) { clearInterval(state.timer); state.timer = null; } }
 function renderCases(){
   $("#cases").innerHTML = `<div class="group">${tr("cases")}</div>` + state.cases.map(c => {
@@ -345,7 +346,7 @@ async function showHome(){
     <div class="wrap"><table><thead><tr><th>${tr("cTicket")}</th><th>${tr("cCase")}</th><th>${tr("cLevel")}</th><th>${tr("cTime")}</th><th>${tr("cStatus")}</th><th>${tr("cProgress")}</th><th></th></tr></thead><tbody>
     ${all.map(c => { const s = caseStatus(c), p = c.progress || {}, pct = p.total ? Math.round(p.answered / p.total * 100) : 0;
       return `<tr class="r" data-open="${c.id}"><td class="mono">${esc(c.id.toUpperCase())}${c.new?`<span class="tagnew">${tr("newTag")}</span>`:""}</td><td>${esc(pick(c.title))}</td>
-      <td><span class="badge" style="--c:${LEVEL_C[pick(c.level)] || "var(--informational)"}">${esc(pick(c.level))}</span></td><td>${c.minutes} ${tr("min")}</td>
+      <td><span class="badge" style="--c:${LEVEL_C[pick(c.level)] || "var(--informational)"}">${esc(pick(c.level))}</span></td><td>${c.minutes} ${minL(c.minutes)}</td>
       <td><span class="st ${s}">${statusLabel(s)}</span></td><td><div class="qbar"><i style="width:${pct}%"></i></div></td>
       <td><button class="btn ghost" data-open="${c.id}">${s==="New" ? tr("begin") : (s==="Resolved" ? tr("review") : tr("cont"))}</button></td></tr>`; }).join("")}
     </tbody></table></div>`;
@@ -375,7 +376,7 @@ function qWidget(d, x){
 function renderCase(){
   const d = state.data, notes = d.notes;
   const done = {d: Object.keys(notes).some(k => k.startsWith("task") && notes[k]), q: d.qlist.every(x => notes["ok"+x.n]), r: !!(notes.summary||"").trim()};
-  $("#head").innerHTML = `<div class="head-row"><div><h1>${esc(d.id.toUpperCase())}: ${esc(pick(d.title))}</h1><div class="sub"><span>${tr("cLevel")}: ${esc(pick(d.level))}</span><span>${tr("cTime")}: ${d.minutes} ${tr("min")}</span></div></div></div>
+  $("#head").innerHTML = `<div class="head-row"><div><h1>${esc(d.id.toUpperCase())}: ${esc(pick(d.title))}</h1><div class="sub"><span>${tr("cLevel")}: ${esc(pick(d.level))}</span><span>${tr("cTime")}: ${d.minutes} ${minL(d.minutes)}</span></div></div></div>
     <div class="stepbar">${[["a",tr("stepData"),"secData",done.d],["b",tr("stepQ"),"secQ",done.q],["c",tr("stepR"),"secR",done.r]].map(([k,l,t,dn]) => `<button class="chip ${dn?"done":""}" data-go="${t}">${dn?"✅ ":""}${esc(l)}</button>`).join("")}</div>`;
   document.querySelectorAll(".stepbar .chip").forEach(b => b.onclick = () => { const e = document.getElementById(b.dataset.go); if (e) e.scrollIntoView({behavior:"smooth", block:"start"}); });
   $("#content").setAttribute("dir", dirAttr());
