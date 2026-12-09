@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 cd "$(dirname "$0")/.." || exit 1
+command -v python3 >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq python3; }
 pkill -f "dashboard/server.py" 2>/dev/null
 sleep 1
 nohup python3 dashboard/server.py >/tmp/grc-dashboard.log 2>&1 &
