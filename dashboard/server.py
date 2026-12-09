@@ -144,9 +144,14 @@ def containers_running():
     return False
 
 
+def quick_url():
+    u = platform_url()
+    return u.replace("-8080.", "-8090.") if "-8080." in u else u.replace(":8080", ":8090")
+
+
 def platform_status():
     if not shutil.which("docker"):
-        return {"state": "unavailable", "url": platform_url()}
+        return {"state": "unavailable", "url": quick_url()}
     with LOCK:
         proc, busy = STATE["proc"], STATE["busy"]
     if busy:
@@ -157,7 +162,7 @@ def platform_status():
         state = "starting"
     else:
         state = "stopped"
-    return {"state": state, "url": platform_url()}
+    return {"state": state, "url": quick_url()}
 
 
 def start_platform():
