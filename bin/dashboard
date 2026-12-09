@@ -5,6 +5,7 @@ sleep 1
 nohup python3 dashboard/server.py >/tmp/grc-dashboard.log 2>&1 &
 sleep 1
 if [ -n "$CODESPACE_NAME" ]; then
+  gh codespace ports visibility 8000:public 8080:public -c "$CODESPACE_NAME" >/dev/null 2>&1 || echo "Ports are private: right-click port 8000 in the Ports tab, Port Visibility, Public."
   echo "Dashboard: https://${CODESPACE_NAME}-8000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
 else
   echo "Dashboard: http://localhost:8000"
