@@ -20,6 +20,6 @@
       "onAutoForward": "silent"
     }
   },
-  "postCreateCommand": "docker compose pull -q",
+  "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y -qq python3 && docker compose pull -q",
   "postAttachCommand": "bash bin/dashboard"
 }
