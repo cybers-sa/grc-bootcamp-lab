@@ -6,7 +6,7 @@
 
 | الجزء | الوصف | الفتح |
 | --- | --- | --- |
-| [١. المختبر والقضايا](#١-المختبر-والقضايا) | منصة CISO Assistant مع ضوابط ECC-2:2024 ولوحة تحكم وثلاث قضايا عملية | [تشغيل في Codespaces](https://codespaces.new/cybers-sa/grc-bootcamp-lab?hide_repo_select=true&ref=main&geo=EuropeWest&machine=basicLinux32gb) |
+| [١. المختبر والقضايا](#١-المختبر-والقضايا) | منصة CISO Assistant مع ضوابط ECC-2:2024 ولوحة تحكم وأربع قضايا عملية | [تشغيل في Codespaces](https://codespaces.new/cybers-sa/grc-bootcamp-lab?hide_repo_select=true&ref=main&geo=EuropeWest&machine=basicLinux32gb) |
 | [٢. GRC Workday](#٢-grc-workday) | يوم عمل كامل لأخصائي GRC بقرارات حقيقية وتقرير في النهاية | [فتح الصفحة](https://cybers-sa.github.io/grc-bootcamp-lab/workday/) |
 | [٣. GRC Arena](#٣-grc-arena) | ألعاب سريعة في المخاطر والضوابط والمعالجة | [فتح الصفحة](https://cybers-sa.github.io/grc-bootcamp-lab/arena/) |
 
@@ -25,7 +25,7 @@
 بعد فتح الـ Codespace تظهر لوحة **GRC Console** على المنفذ 8000 (تُفتح تلقائيًا). منها:
 
 - تشغيل المنصة وإيقافها وإعادة تشغيلها وعرض بيانات الدخول، بدون أوامر.
-- ثلاث قضايا عملية: تقييم المخاطر، ربط الملاحظات بضوابط ECC-2:2024، نسبة الامتثال.
+- أربع قضايا عملية: تقييم المخاطر، ربط الملاحظات بضوابط ECC-2:2024، نسبة الامتثال، وسجل مخاطر كامل لشركة تقنية مالية ([GRC-04](cases/grc-04/GUIDE.md) جديدة).
 - تحقق تلقائي من الإجابات مع تلميحات، ثم مسودة تقرير تتعبأ من إجاباتك وتنزّل بصيغة Markdown.
 - واجهة بالعربية أو الإنجليزية من زر اللغة.
 
@@ -53,7 +53,7 @@
 ### الخطوة 3: ادخل المنصة
 
 1. اضغط **Ctrl** مع النقر على الرابط الظاهر في الطرفية، أو افتح تبويب **Ports** ثم المنفذ **8080**.
-2. سجّل الدخول بالإيميل وكلمة المرور.
+2. سجّل الدخول بالحساب الجاهز: البريد `admin@bootcamp.local` وكلمة المرور `GrcLab-2026-Start`. يظهر الحساب أيضًا في لوحة GRC Console.
 3. غيّر كلمة المرور من زر **⋮** بجانب الإيميل أسفل القائمة.
 
 <img src="docs/images/04-login.png" width="800">

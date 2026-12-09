@@ -259,9 +259,9 @@ class H(BaseHTTPRequestHandler):
             return self.send_file(os.path.join(HERE, "logo.jpg"), "image/jpeg")
         if p == "/api/cases":
             out = []
-            for cid in case_ids():
+            for cid in reversed(case_ids()):
                 c = load_case(cid)
-                out.append({"id": cid, "title": c["title"], "level": c["level"], "minutes": c.get("minutes"),
+                out.append({"id": cid, "title": c["title"], "level": c["level"], "minutes": c.get("minutes"), "new": bool(c.get("new")),
                             "progress": progress(c, load_notes(cid))})
             return self.send_json(out)
         if p == "/api/case":
